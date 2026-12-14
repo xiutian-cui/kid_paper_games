@@ -174,7 +174,18 @@ def cmd_book(a):
     return 0
 
 
+def _safe_output():
+    """Windows pipes default to a legacy code page that cannot print Chinese titles."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            if stream.isatty():
+                stream.reconfigure(errors="replace")
+            else:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv=None):
+    _safe_output()
     ap = argparse.ArgumentParser(prog="python3 -m kpg")
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("doctor")

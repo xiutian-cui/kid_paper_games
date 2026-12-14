@@ -27,8 +27,7 @@ def picture(path, colored):
 
 
 def run(*args):
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    p = subprocess.run([sys.executable, "-m", "kpg"] + list(args), cwd=REPO, env=env,
+    p = subprocess.run([sys.executable, "-m", "kpg"] + list(args), cwd=REPO,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     out = p.stdout.decode("utf-8", "replace")
     print(out)
@@ -38,6 +37,7 @@ def run(*args):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     run("doctor", "--language", "zh")
     with tempfile.TemporaryDirectory() as tmp:
         for mode in ("free", "numbers"):
