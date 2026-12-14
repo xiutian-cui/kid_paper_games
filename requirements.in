@@ -1,0 +1,7 @@
+# Direct dependencies. Regenerate the hash-pinned requirements.txt with:
+#   uv pip compile requirements.in --universal --python-version 3.8 --generate-hashes \
+#     --only-binary :all: --no-header -o requirements.txt
+# then put back the three lines at its top.
+numpy>=1.20
+scipy>=1.6
+Pillow>=8.2

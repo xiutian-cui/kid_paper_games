@@ -35,13 +35,15 @@ skill in `skills/`; this file is for developing the project.
 
 ## Testing
 
-- Smoke test: build a book from existing images with `python3 -m kpg book <book.json>`
+- `python3 tests/smoke.py` builds small books from a drawn test picture in every language
+  and paper size. GitHub Actions runs it on Windows, Linux and macOS.
+- By eye: build a book from existing images with `python3 -m kpg book <book.json>`
   for `zh`, `en`, `fr`, `bilingual`, `letter` and `a4`, and look at the pages.
 - End-to-end: clone the repo into a fresh directory, run a clean Codex (separate
   `CODEX_HOME` with only auth and a minimal config, no user memories or skills), and
   ask for a small book (2 pages) as a parent would.
 
-## TODO
+## Roadmap
 
-- Hash-pinned requirements for the install phase.
-- More activities: mazes, dot-to-dot, math worksheets, word search.
+Planned activities, other ideas and settled decisions: `docs/ROADMAP.md`.
+New work is on hold since 2026-12-14.

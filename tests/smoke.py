@@ -1,0 +1,68 @@
+"""Build small books from a drawn test picture: python3 tests/smoke.py
+
+Covers both modes, every page language and paper size, and the Chinese font lookup.
+Needs a Chinese font on the machine. Writes only to a temporary folder.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image, ImageDraw
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TITLES = {"zh": "圣诞快乐", "en": "Merry Christmas", "fr": "Joyeux Noël, Léa !",
+          "bilingual": "Merry Christmas 圣诞快乐"}
+
+
+def picture(path, colored):
+    im = Image.new("RGB", (1024, 1280), "white")
+    d = ImageDraw.Draw(im)
+    for shape, box, fill in (("ellipse", (250, 120, 770, 560), "#dc2828"),
+                             ("rectangle", (200, 640, 500, 1100), "#289646"),
+                             ("rectangle", (560, 640, 860, 1100), "#0058f0")):
+        getattr(d, shape)(box, fill=fill if colored else "white", outline="black", width=12)
+    im.save(path)
+
+
+def run(*args):
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    p = subprocess.run([sys.executable, "-m", "kpg"] + list(args), cwd=REPO, env=env,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out = p.stdout.decode("utf-8", "replace")
+    print(out)
+    if p.returncode:
+        sys.exit("FAILED: kpg %s" % " ".join(args))
+    return out
+
+
+def main():
+    run("doctor", "--language", "zh")
+    with tempfile.TemporaryDirectory() as tmp:
+        for mode in ("free", "numbers"):
+            for lang in sorted(TITLES):
+                for paper in ("letter", "a4"):
+                    d = os.path.join(tmp, "%s-%s-%s" % (mode, lang, paper))
+                    os.makedirs(os.path.join(d, "raw"))
+                    picture(os.path.join(d, "raw", "line.png"), False)
+                    picture(os.path.join(d, "raw", "color.png"), True)
+                    page = {"id": "p01", "scene": "test", "line": "raw/line.png", "fixes": []}
+                    if mode == "numbers":
+                        page["color"] = "raw/color.png"
+                    book = {"mode": mode, "language": lang, "paper": paper, "age": 5,
+                            "theme": "test", "titles": [TITLES[lang]], "pages": [page]}
+                    path = os.path.join(d, "book.json")
+                    with open(path, "w", encoding="utf-8") as f:
+                        json.dump(book, f, ensure_ascii=False)
+                    run("layout", path)
+                    out = run("book", path)
+                    if not os.path.isfile(os.path.join(d, "book.pdf")):
+                        sys.exit("FAILED: no book.pdf for %s" % d)
+                    if mode == "numbers" and "{'red': 1, 'green': 1, 'blue': 1}" not in out:
+                        sys.exit("FAILED: wrong colors or areas in %s" % d)
+    print("ALL OK")
+
+
+if __name__ == "__main__":
+    main()

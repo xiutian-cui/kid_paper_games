@@ -2,7 +2,7 @@
 
 For each piece of text, the first font that has a glyph for every character wins:
 the bundled Fredoka (SIL OFL, Latin), then fonts in ``fonts/`` (user-supplied or
-downloaded by the agent), then common system fonts.
+downloaded by the agent), then common system fonts, then any other installed font.
 """
 import glob
 import os
@@ -41,10 +41,31 @@ def _system_fonts():
                     "/usr/share/fonts/**/NotoSans-Bold.ttf",
                     "/usr/share/fonts/**/NotoSans*.[ot]tf",
                     "/usr/share/fonts/**/DejaVuSans-Bold.ttf",
+                    "/usr/share/fonts/**/wqy-microhei.ttc",
                     "/usr/share/fonts/**/wqy-zenhei.ttc",
+                    "/usr/share/fonts/**/DroidSansFallback*.ttf",
                     os.path.expanduser("~/.local/share/fonts/**/*.[ot]t[fc]")):
         for p in sorted(glob.glob(pattern, recursive=True)):
             yield p
+
+
+# Fonts that claim every character but draw boxes or nothing.
+_FAKE = ("lastresort", "adobeblank", "keyboard")
+
+
+def _any_fonts():
+    """Every other installed font, so an unlisted Chinese font is still found."""
+    home = os.path.expanduser("~")
+    for d in ("/System/Library/Fonts", "/Library/Fonts", os.path.join(home, "Library", "Fonts"),
+              os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"),
+              os.path.join(os.environ.get("LOCALAPPDATA", home), "Microsoft", "Windows", "Fonts"),
+              "/usr/share/fonts", "/usr/local/share/fonts",
+              os.path.join(home, ".local", "share", "fonts"), os.path.join(home, ".fonts")):
+        for root, _, names in sorted(os.walk(d)):
+            for n in sorted(names):
+                low = n.lower()
+                if low.endswith((".ttf", ".otf", ".ttc")) and not low.startswith(_FAKE):
+                    yield os.path.join(root, n)
 
 
 def candidates():
@@ -55,17 +76,40 @@ def candidates():
                 yield p
     for p in _system_fonts():
         yield p
+    for p in _any_fonts():
+        yield p
 
 
 _fonts = {}
+_faces = {}
 _glyphs = {}
 _bad = set()
+
+
+def _face(path):
+    """Face index to use in a collection: Simplified Chinese if it has one.
+
+    Noto Sans CJK puts Japanese first, which draws some Chinese characters in
+    their Japanese form.
+    """
+    if path not in _faces:
+        _faces[path] = 0
+        if path.lower().endswith(".ttc"):
+            for i in range(32):
+                try:
+                    family = ImageFont.truetype(path, 20, index=i).getname()[0] or ""
+                except OSError:  # past the last face
+                    break
+                if family.endswith((" SC", " CN")):
+                    _faces[path] = i
+                    break
+    return _faces[path]
 
 
 def _load(path, size):
     key = (path, size)
     if key not in _fonts:
-        f = ImageFont.truetype(path, size)
+        f = ImageFont.truetype(path, size, index=_face(path))
         if path == LATIN:
             try:
                 f.set_variation_by_name("SemiBold")
@@ -82,7 +126,8 @@ def _has(path, ch):
         f = _load(path, 40)
         missing = f.getmask("\uffff")
         m = f.getmask(ch)
-        _glyphs[key] = not (m.size == missing.size and bytes(m) == bytes(missing))
+        _glyphs[key] = m.getbbox() is not None and not (
+            m.size == missing.size and bytes(m) == bytes(missing))
     return _glyphs[key]
 
 

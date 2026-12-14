@@ -119,6 +119,14 @@ python3 -m kpg page work/<book-id>/book.json p01
 
 Open `work/<book-id>/pages/p01.png`. Numbers mode: also open
 `pages/p01_answer_grid.png` (the answer with a 0.1 grid) next to the color reference.
+
+Check two things, going through the named objects in the scene one by one:
+
+- The answer matches the color reference.
+- The color makes sense for the thing itself. The reference can be wrong too: water and
+  spray must not be brown, skin and faces not green, leaves not pink. Toys, clothes and
+  gifts may be any color. Include small parts such as splashes, beaks, hooves, tongues.
+
 Where an area got the wrong color, add a fix to that page in book.json:
 `"fixes": ["0.42,0.31=red", "0.80,0.12=none"]` (x,y as fractions read off the grid;
 `none` leaves the area white). Rebuild. At most 2 rounds of fixes per page.

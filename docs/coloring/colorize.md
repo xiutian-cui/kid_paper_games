@@ -29,5 +29,6 @@ Color plan tips:
 ## Check
 
 Open the color reference next to the line drawing. If shapes moved, were added or
-removed, regenerate (at most 3 tries). Small color mistakes are fine: they are
-corrected later with fixes.
+removed, regenerate (at most 3 tries). Then look for colors that make no sense for the
+object (brown water, a green face). One or two small areas are corrected later with
+fixes; if a main object is wrong, regenerate and name its color in the color plan.

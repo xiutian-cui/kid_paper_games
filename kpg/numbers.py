@@ -8,16 +8,40 @@ from . import fonts, i18n
 from .lineart import disk
 
 NUM_GRAY = (120, 120, 120)
-W = np.array([0.3, 0.59, 0.11])
+
+
+def _lab(rgb):
+    """sRGB (0-255) to CIE Lab, where distance is close to how different colors look."""
+    c = np.array(rgb, float) / 255
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    xyz = np.dot([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]], c)
+    xyz = xyz / [0.9505, 1.0, 1.089]
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116.0)
+    return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+
+
+def _distance(a, b):
+    """Color difference that cares most about hue, then saturation, then lightness.
+
+    Image models paint "blue" anywhere from sky to royal blue; the name has to survive that.
+    """
+    ca, cb = np.hypot(a[1], a[2]), np.hypot(b[1], b[2])
+    hue2 = max((a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 - (ca - cb) ** 2, 0)
+    return 2 * hue2 + 0.5 * (ca - cb) ** 2 + 0.5 * (a[0] - b[0]) ** 2
+
+
+# Image models often paint "light blue" as a strong blue, which sits next to purple.
+_ALSO = {"blue": [(0, 110, 250), (20, 60, 200)]}
 
 
 def nearest(rgb, allowed):
     rgb = np.array(rgb, float)
     if rgb.min() > 225 and rgb.max() - rgb.min() < 30:
         return None  # white: leave uncolored
+    lab = _lab(rgb)
     best, bd = None, 1e18
     for key in allowed:
-        d = np.sum((np.array(i18n.RGB[key]) - rgb) ** 2 * W)
+        d = min(_distance(lab, _lab(c)) for c in [i18n.RGB[key]] + _ALSO.get(key, []))
         if d < bd:
             best, bd = key, d
     return best
@@ -70,8 +94,11 @@ def assign(art, ref_path, allowed, fixes):
     for fx, fy, name in parse_fixes(fixes):
         y, x = min(int(fy * art.h), art.h - 1), min(int(fx * art.w), art.w - 1)
         i = lab[y, x]
-        if i:
-            colors[i] = None if name == "none" else name
+        if not i or (i in border and name != "none"):
+            print("WARNING: fix %.2f,%.2f=%s points at %s and was ignored; pick a spot inside the area"
+                  % (fx, fy, name, "the background" if i else "a line"))
+            continue
+        colors[i] = None if name == "none" else name
     return colors
 
 
