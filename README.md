@@ -40,7 +40,8 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 
 ## 其他
 
-- 生图用的是你自己 agent 的额度，这个项目不收钱，也不需要任何账号。
+- 生图用的是你自己 agent 的额度。这个项目免费使用，也不需要任何账号。
+- 孩子玩得开心的话，可以[请我喝杯咖啡](https://buymeacoffee.com/xiutiancui) ☕，完全自愿。
 - 这是个人项目，不保证回复 Issue。欢迎 fork 了自己改。
 - MIT 许可证，按原样提供，不作任何担保（见 [LICENSE](LICENSE)）。
 - 打印出来的每页底部有一行小字写着本项目的名字和地址。
@@ -106,6 +107,7 @@ from the official repository: https://github.com/xiutian-cui/kid_paper_games
 ## Notes
 
 - Images are generated with your own agent's quota. This project is free and needs no account.
+- If your kids enjoyed it, you can [buy me a coffee](https://buymeacoffee.com/xiutiancui) ☕. Entirely optional.
 - This is a personal project; issues may not get a reply. Forks are welcome.
 - MIT licensed, provided "as is", without warranty (see [LICENSE](LICENSE)).
 - Each printed page carries a small line with this project's name and address.
