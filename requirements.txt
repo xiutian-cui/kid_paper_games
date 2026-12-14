@@ -1,0 +1,4 @@
+# Install phase only (see PERMISSIONS.md). Works with Python 3.8+ on Windows, macOS, Linux.
+numpy>=1.20
+scipy>=1.6
+Pillow>=8.2
