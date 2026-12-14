@@ -4,17 +4,23 @@
 
 给孩子做可打印的纸上游戏。现在有：**自由涂色**和**数字涂色**（迷宫、数学题等以后陆续加）。
 
-你不用自己操作。把这个仓库交给你的 AI agent，它会先问你几个问题，然后生成图、排版，最后交给你一份 PDF，打印出来就能用。
+你不用自己操作。装好 Codex（或者其他能运行 Python、能生成图片的 AI agent），把这个仓库交给它，它会先问你几个问题，然后生成图、排版，最后交给你一份 PDF，打印出来就能用。
 
 ## 怎么用
 
-1. 准备一个能**运行 Python** 并且能**生成图片**的 AI agent，比如 Codex。
-2. 把这个仓库下载到电脑上，在仓库目录里打开你的 agent。
-3. 跟它说一句，比如：
+1. **安装 Codex**：从 OpenAI 官网下载 Codex 应用（Mac 和 Windows 都有）：https://developers.openai.com/codex/app 。用你的 ChatGPT 账号登录就行，ChatGPT 的各档套餐都包含 Codex。
+2. **在 Codex 里选一个文件夹**：比如在桌面新建一个空文件夹「涂色本」，在 Codex 里打开它。
+3. **把下面这句话复制给 Codex**：
 
-   > 读一下 README.md，用 coloring-numbers 给我做一本圣诞节的数字涂色本。
+   > 把 https://github.com/xiutian-cui/kid_paper_games 下载到这个文件夹，读一下它的 README.md，然后用 coloring-numbers 给我做一本圣诞节的数字涂色本。
 
-它会问你主题、页数、孩子年龄、页面文字用中文、英文还是中英双语、标题、纸张大小。用英文或法文跟它说，页面就默认是英文或法文。答完就等着拿 PDF。
+   Codex 会自己下载这个项目。第一次下载项目和安装 Python 包时，它可能请你批准联网，点同意就行。
+
+4. **回答它的问题**：它会问主题、页数、孩子年龄、页面文字用中文、英文还是中英双语、标题、纸张大小。答完就等着拿 PDF。
+
+以后再做新的，在同一个文件夹里说「用 kid_paper_games 的 coloring-free 做一本恐龙涂色本」就行，不用再下载。它会记住你上次选的语言和纸张。
+
+电脑上需要有 Python 3。没有的话，Codex 会告诉你去哪里下载安装。
 
 ## 能做什么
 
@@ -30,7 +36,7 @@
 
 ## 安全
 
-agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)：只在第一次安装 Python 包时联网，之后只读写这个仓库的 `work/` 目录。任何超出这个范围的请求都不要批准。只从官方仓库下载：https://github.com/xiutian-cui/kid_paper_games
+agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)：只在第一次下载本项目、安装 Python 包时联网，之后只读写这个仓库的 `work/` 目录。任何超出这个范围的请求都不要批准。只从官方仓库下载：https://github.com/xiutian-cui/kid_paper_games
 
 ## 其他
 
@@ -47,21 +53,34 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 Printable paper activities for kids. Available now: **free coloring** and
 **color-by-number** (mazes, math worksheets and more to come).
 
-You don't run anything yourself. Give this repository to your AI agent; it asks you a
+You don't run anything yourself. Install Codex (or another AI agent that can run Python
+and generate images), give it this repository; it asks you a
 few questions, generates the pictures, lays out the pages and hands you a PDF ready
 to print.
 
 ## How to use
 
-1. Use an AI agent that can **run Python** and **generate images**, such as Codex.
-2. Download this repository and open your agent in its folder.
-3. Tell it, for example:
+1. **Install Codex**: download the Codex app from OpenAI (Mac and Windows):
+   https://developers.openai.com/codex/app . Sign in with your ChatGPT account; every
+   ChatGPT plan includes Codex.
+2. **Pick a folder in Codex**: for example create an empty folder "Coloring" on your
+   desktop and open it in Codex.
+3. **Paste this to Codex**:
 
-   > Read README.md and use coloring-numbers to make me a Christmas color-by-number book.
+   > Download https://github.com/xiutian-cui/kid_paper_games into this folder, read its README.md, then use coloring-numbers to make me a Christmas color-by-number book.
 
-It will ask about the theme, number of pages, the child's age, the title and the paper
-size. Pages come in the language you write in (English or French); Chinese-speaking
-parents are asked whether they want Chinese, English or bilingual pages.
+   Codex downloads the project itself. The first time, it may ask you to approve
+   network access for the download and for installing Python packages; approve it.
+
+4. **Answer its questions**: theme, number of pages, the child's age, the title and the
+   paper size. Pages come in the language you write in (English or French);
+   Chinese-speaking parents are asked whether they want Chinese, English or bilingual
+   pages. Then wait for the PDF.
+
+Next time, in the same folder, just say "use kid_paper_games' coloring-free to make a
+dinosaur coloring book"; no new download needed. It remembers your language and paper size.
+
+Your computer needs Python 3. If it is missing, Codex will tell you where to get it.
 
 ## What it makes
 
@@ -80,7 +99,7 @@ parents are asked whether they want Chinese, English or bilingual pages.
 ## Safety
 
 What the agent may and may not do is listed in [PERMISSIONS.md](PERMISSIONS.md):
-network only once to install Python packages, then reading and writing only inside
+network only once, to download this project and install Python packages, then reading and writing only inside
 this repository's `work/` folder. Do not approve anything beyond that. Download only
 from the official repository: https://github.com/xiutian-cui/kid_paper_games
 

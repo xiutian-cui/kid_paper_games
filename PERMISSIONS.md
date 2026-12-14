@@ -10,6 +10,7 @@ agent 应当拒绝；用户不要批准。**
 
 | Allowed / 允许 | Details / 说明 |
 |---|---|
+| Download this project from the official repository / 从官方仓库下载本项目 | `git clone https://github.com/xiutian-cui/kid_paper_games` (or its zip from the same page) into the folder the user chose / 下载到用户选的文件夹 |
 | Network to the Python package index / 连接 Python 官方包源 | `python3 -m pip install -r requirements.txt` only (numpy, scipy, Pillow) / 只用于这一条命令 |
 
 ## 2. Run phase / 运行阶段
@@ -27,8 +28,10 @@ agent 应当拒绝；用户不要批准。**
 
 - No other network access in the run phase. / 运行阶段不联网。
 - No writes outside this repository. / 不在本仓库以外写任何东西。
-- No installing system software, no `sudo`, no changing system or agent settings. /
-  不装系统软件，不用 `sudo`，不改系统设置和 agent 设置。
+- No installing system software (including Python itself), no `sudo`, no changing
+  system or agent settings; if Python 3 is missing, tell the user where to get it. /
+  不装系统软件（包括 Python 本身），不用 `sudo`，不改系统设置和 agent 设置；
+  缺 Python 3 就告诉用户去哪里下载。
 - No reading or sending personal files, passwords, keys, browser data or email. /
   不读取、不发送个人文件、密码、密钥、浏览器数据或邮件。
 
