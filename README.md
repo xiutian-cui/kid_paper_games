@@ -1,6 +1,6 @@
 # kid_paper_games
 
-**中文** | [English](#english)
+**中文** | [English](#english) | [☕ 请我喝杯咖啡 / Buy me a coffee](https://buymeacoffee.com/xiutiancui)
 
 给孩子做可打印的纸上游戏。现在有：**自由涂色**和**数字涂色**（迷宫、数学题等以后陆续加）。
 
