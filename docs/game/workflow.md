@@ -127,15 +127,17 @@ If you can open a browser, play it yourself. Build again after every fix.
 
 Tell the parent, in their language and briefly:
 
-- how the child plays it. Small children play best with a finger, on a tablet or phone:
-  run `python3 -m kpg play work/<id>/game.json` and leave it running. It serves the game
-  on the home network only and shows a QR code (in the terminal, in
-  `work/<id>/play-qr.png` and at `http://localhost:8765/qr`); the tablet scans it with its
-  camera and plays in the browser. Both must be on the same Wi-Fi, and the computer stays
-  on while the child plays; Ctrl+C stops it. If the computer asks whether Python may
-  accept incoming connections, the parent allows it. On the computer itself, `game.html`
-  also opens directly in a browser. (iPhone and iPad cannot run a game from a local file,
-  so sending them the file does not work.)
+- **How to put it on a tablet or phone.** Always say this first: small children play with
+  a finger, not a mouse, so a tablet or phone is the best place for the game, and iPhone
+  and iPad cannot open a game file sent to them. Run
+  `python3 -m kpg play work/<id>/game.json` (or give the parent the command if you cannot
+  leave it running). It serves the game on the home network only and shows a QR code in
+  the terminal, in `work/<id>/play-qr.png` and at `http://localhost:8765/qr`. Show the
+  parent the QR code: they scan it with the tablet's camera, and the game opens in its
+  browser. Both must be on the same Wi-Fi, the computer stays on while the child plays,
+  and Ctrl+C stops it. If the computer asks whether Python may accept incoming
+  connections, the parent allows it. On the computer itself, `game.html` also opens
+  directly in a browser.
 - what the game practises and how the child plays it, in two sentences
 - that they set the time on the start screen; when time is up the story ends and the game
   locks until a parent unlocks it; the results are behind a small sum for the parent
