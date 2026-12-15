@@ -36,7 +36,7 @@ skill in `skills/`; this file is for developing the project.
 ## Testing
 
 - `python3 tests/smoke.py` builds small books from a drawn test picture in every language
-  and paper size. GitHub Actions runs it on Windows, Linux and macOS.
+  and paper size. No CI: run it locally on the Mac before pushing.
 - By eye: build a book from existing images with `python3 -m kpg book <book.json>`
   for `zh`, `en`, `fr`, `bilingual`, `letter` and `a4`, and look at the pages.
 - End-to-end: clone the repo into a fresh directory, run a clean Codex (separate
