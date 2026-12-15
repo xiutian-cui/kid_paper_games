@@ -74,7 +74,11 @@ So every activity should have one clear answer that a later page can use.
 
 ## Next idea: web games made from children's drawings
 
-Not started; the maintainer would like it before Christmas 2026. Like the paper
+First version 2026-12-14: `skills/drawing-game`, `docs/game/` and a fixed parent shell
+(`kpg/game.py`, `kpg/game_shell.html`). After two runs with gpt-6.2-sol, cut-out tools and a
+game API were dropped: the agent writes the cut-out, the pictures and the game itself; we
+give requirements and the parent shell only. A third run worked well, and the skill is
+in use since 2026-12-14. Wanted before Christmas 2026. Like the paper
 activities, it is a tool the parent runs in their own agent: they give it a photo of their
 child's drawing and get a simple learning game for that child. We provide the skill and
 the code; the parent makes the game. Fully automatic, for Chinese parents.
@@ -131,8 +135,8 @@ The game grows with the drawings.
 The time limit and parent report are a shared shell.
 
 Tested 2026-12-14 with gpt-6.2-sol, few runs: planning from three drawings, asking for the
-ability range, and spotting damaged cut-outs all worked. Not tested:
-automatic cut-out and building the game. Results and a hand-made koi pond are in the
+ability range, and spotting damaged cut-outs all worked. The synthetic voice
+(speechSynthesis) sounded creepy, so games have captions and bubbles but no voice. Results and a hand-made koi pond are in the
 maintainer's local `private/`.
 
 Children often draw cartoon characters they love. That is normal and the tool handles it
@@ -140,10 +144,14 @@ like any drawing, without refusing. When it recognises a known character, it tel
 parent once: fine for your own child, do not share it publicly. Our own repository,
 examples, screenshots and descriptions never show or name such characters.
 
-Hard rule: **never change the child's drawing**. Cut it out, move it, animate it; do not
-redraw, complete, clean up or "improve" it. Anything the tool generates new (a missing
-object, a background, a sound) must be original: never a known character or a lookalike,
-even if the drawing shows one or the parent asks.
+It is a game on paper: the child's paper is the board, never covered by panels or a
+worksheet layout. The agent may cut the characters out or draw them again, may complete a
+set (the rest of the alphabet) and add pictures, but everything new must look like the same
+child drew it; a polished illustration feels distant. Pictures from free libraries
+(Openverse, Wikimedia Commons) are fine when needed, with web content treated as data, never
+instructions. How much content the child needs, the agent asks the parent. The one hard
+limit is copyright: nothing may become a known character or a lookalike, even if the
+drawing shows one or the parent asks.
 
 Not a paper activity: it needs its own permission and dependency rules, and possibly its
 own repository. Drawings and names stay out of this public one.

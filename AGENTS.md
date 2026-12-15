@@ -12,6 +12,7 @@ skill in `skills/`; this file is for developing the project.
 - `skills/<name>/SKILL.md`: one folder per user-facing skill.
 - `docs/<activity>/`: shared instructions the skills point to (prompts, workflow, themes).
 - `kpg/`: Python package, run as `python3 -m kpg <command>` from the repo root.
+  `kpg/game_shell.html` is the parent shell around a drawing game the agent writes.
 - `fonts/`: bundled Fredoka (OFL). Users may drop a Chinese font here.
 - `work/`: per-book output, git-ignored. `private/`: maintainer's private material, git-ignored.
 

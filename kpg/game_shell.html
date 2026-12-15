@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="/*LANG*/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>/*TITLE*/</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2a2a;touch-action:none;-webkit-user-select:none;user-select:none;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+#kpg-clock{position:fixed;top:12px;right:12px;width:40px;height:40px;border-radius:50%;z-index:900;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(255,255,255,.85);display:none}
+#kpg-block{position:fixed;inset:0;z-index:950;display:none}
+#kpg-error{position:fixed;left:8px;bottom:8px;right:8px;z-index:1000;background:#fee;color:#900;font:14px monospace;padding:8px;display:none;white-space:pre-wrap}
+.kpg-panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,20,10,.55);z-index:960}
+.kpg-panel[hidden]{display:none}
+.kpg-box{background:#fff8e6;color:#3a2614;border-radius:22px;padding:28px 32px;min-width:280px;max-width:min(560px,90vw);max-height:84vh;overflow:auto;
+  box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center}
+.kpg-box h1{font-size:30px;margin:0 0 6px}.kpg-box h2{font-size:18px;margin:0 0 18px;color:#8a6a48;font-weight:600}
+.kpg-box h3{font-size:18px;margin:16px 0 4px;text-align:left}.kpg-box p,.kpg-box li{text-align:left;font-size:16px;line-height:1.5;margin:2px 0}
+.kpg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:17px}
+.kpg-box button{font:inherit;font-size:16px;border:2px solid #5a3d22;background:#fff;color:#3a2614;border-radius:12px;padding:8px 14px;cursor:pointer}
+.kpg-box button.on{background:#f6b73c}
+.kpg-box .kpg-big{font-size:20px;padding:12px 22px;margin-top:14px;background:#6cc070;color:#fff;border-color:#3f8a43}
+.kpg-credit{margin-top:18px;font-size:12px;color:#a08a70}
+#kpg-mins{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kpg-box input{font:inherit;font-size:24px;width:120px;text-align:center;border:2px solid #5a3d22;border-radius:10px;padding:6px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="kpg-clock"></div>
+<div id="kpg-block"></div>
+<div id="kpg-error"></div>
+
+<div class="kpg-panel" id="kpg-setup" hidden><div class="kpg-box">
+  <h1 id="kpg-title"></h1><h2 data-t="setup"></h2>
+  <div class="kpg-row"><span data-t="minutes"></span><div id="kpg-mins"></div></div>
+  <button class="kpg-big" id="kpg-go" data-t="start"></button>
+  <div class="kpg-credit">Made with kid_paper_games · github.com/xiutian-cui/kid_paper_games</div>
+</div></div>
+<div class="kpg-panel" id="kpg-bye" hidden><div class="kpg-box">
+  <div id="kpg-bye-msg" style="font-size:26px;font-weight:700;margin:6px 0 14px"></div>
+  <button id="kpg-bye-parent" data-t="parent"></button>
+</div></div>
+<div class="kpg-panel" id="kpg-gate" hidden><div class="kpg-box">
+  <h2 data-t="gate"></h2><div id="kpg-gate-q" style="font-size:30px;font-weight:700;margin:8px 0 12px"></div>
+  <input id="kpg-gate-in" inputmode="numeric" autocomplete="off"> <button id="kpg-gate-ok" data-t="ok"></button>
+  <p id="kpg-gate-msg" style="text-align:center;color:#c0392b"></p>
+</div></div>
+<div class="kpg-panel" id="kpg-report" hidden><div class="kpg-box">
+  <h1 data-t="report"></h1><div id="kpg-rep-body"></div>
+  <div class="kpg-row" style="justify-content:center;margin-top:18px"><button id="kpg-rep-again" data-t="again"></button><button id="kpg-rep-close" data-t="close"></button></div>
+  <div class="kpg-credit">Made with kid_paper_games · github.com/xiutian-cui/kid_paper_games</div>
+</div></div>
+<div class="kpg-panel" id="kpg-lock" hidden><div class="kpg-box">
+  <div data-t="locked" style="font-size:20px;margin-bottom:14px"></div>
+  <button id="kpg-unlock" data-t="unlock"></button>
+</div></div>
+
+<script>
+// The parent shell: start screen, time limit, ending, lock and parent report. The game itself
+// is game.js, written by the agent; it only talks to window.KPG. See docs/game/shell.md.
+(function () {
+  "use strict";
+  const CFG = /*CONFIG*/;
+  const L = CFG.language;
+  const T = {
+    zh: { setup: "家长设置", minutes: "玩多久", start: "开始，交给孩子", min: "分钟", bye: "今天就玩到这里，下次见！",
+      parent: "家长查看", gate: "请家长回答", wrong: "不对，再算算", ok: "确定", report: "今天的结果", again: "再玩一次", close: "关闭",
+      locked: "今天的时间用完啦。要再玩，请家长解锁。", unlock: "家长解锁", tries: "共 %n 题，一次就对 %f 题", helped: "，看了提示 %h 次",
+      missed: "出错的：", none: "这次没有记录到练习。", sep: "，" },
+    en: { setup: "For parents", minutes: "Play time", start: "Start, hand it to the child", min: "min", bye: "That's all for today. See you next time!",
+      parent: "For parents", gate: "Parents, please answer", wrong: "Not quite, try again", ok: "OK", report: "Today's results", again: "Play again", close: "Close",
+      locked: "Play time is up. A parent can unlock another round.", unlock: "Parent unlock", tries: "%n questions, %f right the first time", helped: ", %h with a hint",
+      missed: "Missed: ", none: "No practice was recorded.", sep: ", " },
+    fr: { setup: "Pour les parents", minutes: "Durée", start: "Commencer, donner à l'enfant", min: "min", bye: "C'est fini pour aujourd'hui. À bientôt !",
+      parent: "Pour les parents", gate: "Parents, répondez", wrong: "Pas tout à fait", ok: "OK", report: "Résultats du jour", again: "Rejouer", close: "Fermer",
+      locked: "Le temps de jeu est écoulé. Un parent peut débloquer une autre partie.", unlock: "Déblocage parent", tries: "%n questions, %f justes du premier coup", helped: ", %h avec indice",
+      missed: "Erreurs : ", none: "Aucun exercice enregistré.", sep: ", " },
+  }[L];
+  const $ = id => document.getElementById(id);
+  const KEY = "kpg-game-" + CFG.id;
+  const records = [], notes = [];
+  let seconds = 5 * 60, startAt = 0, over = false, started = false, warned = false;
+  let startFn = null, warnFn = null, endFn = null;
+
+  function panel(id) { document.querySelectorAll(".kpg-panel").forEach(p => { p.hidden = p.id !== id; }); }
+  function fail(e) { const b = $("kpg-error"); b.style.display = "block"; b.textContent = "Game error: " + (e && (e.stack || e.message) || e); }
+  window.addEventListener("error", ev => fail(ev.error || ev.message));
+  window.addEventListener("unhandledrejection", ev => fail(ev.reason));
+  function call(fn) { try { return Promise.resolve(fn && fn()).catch(fail); } catch (e) { fail(e); return Promise.resolve(); } }
+  const timeLeft = () => started ? Math.max(0, seconds - (Date.now() - startAt) / 1000) : seconds;
+
+  window.KPG = {
+    stage: $("stage"), assets: CFG.assets, language: L, title: CFG.title,
+    start: fn => { startFn = fn; }, warn: fn => { warnFn = fn; }, end: fn => { endFn = fn; },
+    get over() { return over; }, timeLeft,
+    record: (skill, ok, o) => { o = o || {}; records.push({ skill: String(skill), ok: !!ok, item: o.item || "", first: o.first !== false, help: !!o.help }); },
+    note: text => { notes.push(String(text)); },
+    finish: () => finish(),
+    _records: records,
+  };
+
+  function tick() {
+    if (!started || over) return;
+    const left = timeLeft(), a = left / seconds;
+    $("kpg-clock").style.background = "conic-gradient(" + (a > .1 ? "#f6b73c" : "#e0604f") + " " + a * 360 + "deg, rgba(255,255,255,.6) 0)";
+    if (!warned && left <= 30) { warned = true; call(warnFn); }
+    if (left <= 0) finish(); else setTimeout(tick, 500);
+  }
+  function begin() {
+    panel(null); started = true; startAt = Date.now();
+    localStorage.setItem(KEY, JSON.stringify({ at: Date.now() + seconds * 1000 }));
+    $("kpg-clock").style.display = "block"; tick();
+    call(startFn);
+  }
+  function finish() {
+    if (over) return;
+    over = true; $("kpg-block").style.display = "block"; $("kpg-clock").style.display = "none";
+    localStorage.setItem(KEY, JSON.stringify({ at: Date.now() }));
+    Promise.race([call(endFn), new Promise(r => setTimeout(r, 25000))]).then(() => {
+      $("kpg-bye-msg").textContent = T.bye; panel("kpg-bye");
+    });
+  }
+  function gate(then) {
+    const a = 11 + Math.floor(Math.random() * 30), b = 11 + Math.floor(Math.random() * 30);
+    panel("kpg-gate"); $("kpg-gate-q").textContent = a + " + " + b + " = ?"; $("kpg-gate-in").value = ""; $("kpg-gate-msg").textContent = "";
+    $("kpg-gate-ok").onclick = () => { if (parseInt($("kpg-gate-in").value, 10) === a + b) then(); else $("kpg-gate-msg").textContent = T.wrong; };
+  }
+  function report() {
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+    const by = {};
+    records.forEach(r => (by[r.skill] = by[r.skill] || []).push(r));
+    let h = "";
+    for (const k in by) {
+      const rs = by[k], firsts = rs.filter(r => r.first), right = firsts.filter(r => r.ok).length, helped = rs.filter(r => r.help).length;
+      const miss = [...new Set(rs.filter(r => !r.ok && r.item).map(r => r.item))];
+      h += "<h3>" + esc(k) + "</h3><p>" + T.tries.replace("%n", firsts.length).replace("%f", right) + (helped ? T.helped.replace("%h", helped) : "") + "</p>" +
+        (miss.length ? "<p>" + T.missed + esc(miss.join(T.sep)) + "</p>" : "");
+    }
+    if (notes.length) h += "<ul>" + notes.map(n => "<li>" + esc(n) + "</li>").join("") + "</ul>";
+    $("kpg-rep-body").innerHTML = h || "<p>" + T.none + "</p>";
+    panel("kpg-report");
+  }
+  const reset = () => { localStorage.removeItem(KEY); location.reload(); };
+
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T[el.dataset.t]; });
+  $("kpg-title").textContent = CFG.title;
+  [3, 5, 8, 10].forEach(m => {
+    const b = document.createElement("button"); b.textContent = m + " " + T.min; if (m === 5) b.className = "on";
+    b.onclick = () => { seconds = m * 60; $("kpg-mins").querySelectorAll("button").forEach(x => { x.className = ""; }); b.className = "on"; };
+    $("kpg-mins").appendChild(b);
+  });
+  $("kpg-go").onclick = begin;
+  $("kpg-bye-parent").onclick = () => gate(report);
+  $("kpg-rep-again").onclick = reset;
+  $("kpg-rep-close").onclick = () => panel("kpg-bye");
+  $("kpg-unlock").onclick = () => gate(reset);
+  const lock = JSON.parse(localStorage.getItem(KEY) || "null");
+  panel(lock && Date.now() - lock.at < 3 * 3600 * 1000 ? "kpg-lock" : "kpg-setup");
+})();
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*GAME*/
+</script>
+</body>
+</html>

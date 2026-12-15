@@ -30,6 +30,7 @@
 |---|---|
 | `skills/coloring-free` | 自由涂色：只有线稿，每页有标题和写名字的横线 |
 | `skills/coloring-numbers` | 数字涂色：每块印数字，角上有颜色对照表，另附答案 PDF |
+| `skills/drawing-game` | 画变游戏：把孩子的一张画做成在这张纸上玩的学习小游戏，平板扫码就能玩。要和 agent 来回改几轮 |
 
 - **页面文字只支持三种语言：中文、英文、法文**，另外可以选中英双语。用别的语言跟 agent 说话，页面会用英文。
 - 主题随意：圣诞、动物、海洋、恐龙、太空、生日都有现成的场景，别的主题 agent 会自己想。
@@ -95,6 +96,7 @@ Your computer needs Python 3. If it is missing, Codex will tell you where to get
 |---|---|
 | `skills/coloring-free` | Free coloring: line drawings, a title and a name line on each page |
 | `skills/coloring-numbers` | Color by number: numbered areas, a color key, and a separate answer-key PDF |
+| `skills/drawing-game` | Drawing game: turns a photo of your child's drawing into a small learning game played on that paper; a tablet plays it by scanning a QR code. Expect a few rounds of changes with the agent |
 
 - **Pages support only three languages: Chinese, English and French**, plus a Chinese + English
   bilingual option. If you write in any other language, pages come out in English.

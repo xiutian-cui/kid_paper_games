@@ -36,6 +36,48 @@ def run(*args):
     return out
 
 
+def game(tmp):
+    """Bundle a tiny drawing game: assets in, one offline game.html out."""
+    from PIL import Image
+    d = os.path.join(tmp, "game")
+    os.makedirs(os.path.join(d, "assets", "letters"))
+    Image.new("RGBA", (3000, 400), (40, 70, 170, 255)).save(os.path.join(d, "assets", "paper.png"))
+    Image.new("RGBA", (80, 120), (200, 60, 40, 128)).save(os.path.join(d, "assets", "letters", "a.png"))
+    with open(os.path.join(d, "game.js"), "w") as f:
+        f.write('KPG.start(() => KPG.record("test", true, {item: "</script>"}));\n')
+    path = os.path.join(d, "game.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"id": "smoke", "title": "Test & <play>", "language": "fr"}, f)
+    out = run("game", path)
+    if "2 assets" not in out:
+        sys.exit("FAILED: game assets:\n" + out)
+    html = open(os.path.join(d, "game.html"), encoding="utf-8").read()
+    if "Phaser" in html:
+        sys.exit("FAILED: Phaser bundled without being asked for")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"id": "smoke", "title": "Test", "language": "en", "engine": "phaser"}, f)
+    run("game", path)
+    if "Phaser" not in open(os.path.join(d, "game.html"), encoding="utf-8").read():
+        sys.exit("FAILED: Phaser not bundled")
+    for needle in ('"letters/a.png": "data:image/png;base64,', '"paper.png": "data:image/webp;base64,',
+                   "Test &amp; &lt;play&gt;", '<html lang="fr">', 'item: "<\\/script>"'):
+        if needle not in html:
+            sys.exit("FAILED: game.html lacks %s" % needle)
+
+
+def qr_code():
+    """QR codes have the right size and the fixed patterns where scanners look for them."""
+    sys.path.insert(0, REPO)
+    from kpg import qr
+    for text, size in (("HELLO", 21), ("http://192.168.1.23:8765/", 25), ("x" * 100, 41)):
+        m = qr.matrix(text)
+        if len(m) != size or not all(len(r) == size for r in m):
+            sys.exit("FAILED: QR for %d chars is %d wide, expected %d" % (len(text), len(m), size))
+        for cx, cy in ((3, 3), (size - 4, 3), (3, size - 4)):
+            if not (m[cy][cx] and not m[cy - 2][cx] and m[cy - 3][cx]):
+                sys.exit("FAILED: QR finder pattern missing")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     run("doctor", "--language", "zh")
@@ -61,6 +103,8 @@ def main():
                         sys.exit("FAILED: no book.pdf for %s" % d)
                     if mode == "numbers" and "{'red': 1, 'green': 1, 'blue': 1}" not in out:
                         sys.exit("FAILED: wrong colors or areas in %s" % d)
+        game(tmp)
+        qr_code()
     print("ALL OK")
 
 
