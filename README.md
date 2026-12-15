@@ -2,7 +2,9 @@
 
 **中文** | [English](#english) | [☕ 请我喝杯咖啡 / Buy me a coffee](https://buymeacoffee.com/xiutiancui)
 
-给孩子做可打印的纸上游戏。现在有：**自由涂色**和**数字涂色**（迷宫、数学题等以后陆续加）。
+我家孩子想要涂色本，我就给孩子做了一个能自己出涂色本的小工具，顺便分享出来。你可以用它给自己的孩子做。
+
+现在有：**自由涂色**和**数字涂色**。迷宫、数学题这些，等我家孩子想玩了再加。
 
 你不用自己操作。装好 Codex（或者其他能运行 Python、能生成图片的 AI agent），把这个仓库交给它，它会先问你几个问题，然后生成图、排版，最后交给你一份 PDF，打印出来就能用。
 
@@ -42,7 +44,7 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 
 - 生图用的是你自己 agent 的额度。这个项目免费使用，也不需要任何账号。
 - 孩子玩得开心的话，可以[请我喝杯咖啡](https://buymeacoffee.com/xiutiancui) ☕，完全自愿。
-- 这是个人项目，不保证回复 Issue。欢迎 fork 了自己改。
+- 这是给自家孩子做的个人项目，不接需求，不保证回复 Issue。欢迎 fork 了自己改。
 - MIT 许可证，按原样提供，不作任何担保（见 [LICENSE](LICENSE)）。
 - 东西都是你用这个工具自己做的，内容由你负责，包括里面用到的图片和角色。给自家孩子玩就好；要公开分享，先确认你有权分享。
 - 打印出来的每页底部有一行小字写着本项目的名字和地址。
@@ -52,8 +54,11 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 <a name="english"></a>
 # English
 
-Printable paper activities for kids. Available now: **free coloring** and
-**color-by-number** (mazes, math worksheets and more to come).
+My kids wanted coloring books, so I made a small tool that makes them, and I'm sharing it
+in case it helps. Use it to make your own for your children.
+
+Available now: **free coloring** and **color-by-number**. Mazes, math worksheets and more
+will come when my kids want them.
 
 You don't run anything yourself. Install Codex (or another AI agent that can run Python
 and generate images), give it this repository; it asks you a
@@ -109,7 +114,7 @@ from the official repository: https://github.com/xiutian-cui/kid_paper_games
 
 - Images are generated with your own agent's quota. This project is free and needs no account.
 - If your kids enjoyed it, you can [buy me a coffee](https://buymeacoffee.com/xiutiancui) ☕. Entirely optional.
-- This is a personal project; issues may not get a reply. Forks are welcome.
+- This is a personal project made for my own kids. I don't take feature requests, and issues may not get a reply. Forks are welcome.
 - MIT licensed, provided "as is", without warranty (see [LICENSE](LICENSE)).
 - You make everything yourself with this tool, and you are responsible for what you make, including any pictures and characters in it. It is meant for your own children; before sharing anything publicly, make sure you have the right to.
 - Each printed page carries a small line with this project's name and address.
