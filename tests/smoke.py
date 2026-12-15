@@ -37,62 +37,23 @@ def run(*args):
 
 
 def game(tmp):
-    """A drawing game from a made-up drawing: a tilted photo of a blue page with a red
-    fish and a green leaf."""
-    import numpy as np
-    from PIL import Image, ImageDraw
+    """Bundle a tiny drawing game: assets in, one offline game.html out."""
+    from PIL import Image
     d = os.path.join(tmp, "game")
-    os.makedirs(d)
-    rng = np.random.default_rng(0)
-    paper = np.full((800, 600, 3), (40, 70, 170), float) + rng.normal(0, 12, (800, 600, 3))
-    page = Image.fromarray(np.clip(paper, 0, 255).astype("uint8"))
-    dr = ImageDraw.Draw(page)
-    dr.ellipse((100, 150, 330, 300), fill=(220, 80, 40), outline=(30, 20, 10), width=4)
-    dr.polygon([(330, 225), (400, 170), (400, 280)], fill=(220, 80, 40))
-    dr.ellipse((350, 520, 500, 640), fill=(80, 170, 60), outline=(30, 60, 20), width=4)
-    photo = Image.new("RGB", (1000, 1000), (200, 190, 170))
-    tilted = page.rotate(4, expand=True, fillcolor=(200, 190, 170))
-    photo.paste(tilted, (150, 80))
-    photo.save(os.path.join(d, "photo.jpg"), quality=92)
-    c, s_ = np.cos(np.radians(4)), np.sin(np.radians(4))
-    corners = []
-    for x, y in ((0, 0), (600, 0), (600, 800), (0, 800)):       # where the paper corners went
-        x, y = x - 300, y - 400
-        corners.append([round((150 + tilted.width / 2.0 + x * c + y * s_) * 1.2),
-                        round((80 + tilted.height / 2.0 - x * s_ + y * c) * 1.2)])   # photo_view is 1200 px
-    g = {"id": "smoke", "photo": "photo.jpg", "title": "Test", "language": "en", "corners": corners}
-    path = os.path.join(d, "game.json")
-
-    def save():
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(g, f)
-    save()
-    run("game", "page", path)
-    w, h = Image.open(os.path.join(d, "page.png")).size
-    if abs(w / float(h) - 0.75) > 0.03:
-        sys.exit("FAILED: page.png is %dx%d, expected 3:4" % (w, h))
-    k = h / 800.0
-    g["parts"] = [
-        {"id": "fish", "box": [int(70 * k), int(120 * k), int(430 * k), int(330 * k)], "anim": "swim"},
-        {"id": "leaf", "box": [int(320 * k), int(490 * k), int(530 * k), int(670 * k)], "anim": "float"},
-    ]
-    save()
-    out = run("game", "cut", path)
-    if "WARNING" in out:
-        sys.exit("FAILED: cut warned:\n" + out)
-    fish = np.asarray(Image.open(os.path.join(d, "parts", "fish.png")))[..., 3] > 128
-    want = (230 * 150 * 3.1416 / 4 + 70 * 110 / 2) * k * k
-    if not 0.8 < fish.sum() / want < 1.25:
-        sys.exit("FAILED: fish cut-out has %d px, expected about %d" % (fish.sum(), want))
-    bg = np.asarray(Image.open(os.path.join(d, "background.png"))).astype(int)
-    hole = bg[int(225 * k) - 20:int(225 * k) + 20, int(215 * k) - 20:int(215 * k) + 20]
-    if hole[..., 0].mean() > 120:
-        sys.exit("FAILED: the fish is still in background.png")
+    os.makedirs(os.path.join(d, "assets", "letters"))
+    Image.new("RGBA", (3000, 400), (40, 70, 170, 255)).save(os.path.join(d, "assets", "paper.png"))
+    Image.new("RGBA", (80, 120), (200, 60, 40, 128)).save(os.path.join(d, "assets", "letters", "a.png"))
     with open(os.path.join(d, "game.js"), "w") as f:
-        f.write('const f = G.part("fish");\nG.start(async () => { await f.moveTo(100, 100); });\n')
-    run("game", "build", path)
+        f.write('KPG.start(() => KPG.record("test", true, {item: "</script>"}));\n')
+    path = os.path.join(d, "game.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"id": "smoke", "title": "Test & <play>", "language": "fr"}, f)
+    out = run("game", path)
+    if "2 assets" not in out:
+        sys.exit("FAILED: game assets:\n" + out)
     html = open(os.path.join(d, "game.html"), encoding="utf-8").read()
-    for needle in ("data:image/webp;base64,", 'G.part("fish")', '"language": "en"'):
+    for needle in ('"letters/a.png": "data:image/png;base64,', '"paper.png": "data:image/webp;base64,',
+                   "Test &amp; &lt;play&gt;", '<html lang="fr">', 'item: "<\\/script>"'):
         if needle not in html:
             sys.exit("FAILED: game.html lacks %s" % needle)
 

@@ -7,33 +7,39 @@ the parent's idea. There is no template; these are the requirements.
 ## Requirements
 
 - **It teaches something, and the learning is the play.** The answer is a move in the
-  game (drag the right card to the fish, put the right number of shells in each boat), not
+  game (feed the fish exactly the pearls it still wants, put the right number of shells in each boat), not
   a quiz on top of a cartoon. Take the learning away and there should be no game left.
 - **The child's level, as the parent described it.** Start a little below it, so the first
   minute is easy and the child learns how to play. Then step up: after two or three right
   in a row, a little harder; after a miss, a little easier. Never far beyond what the
   parent said.
 - **Enough for 10 minutes** without repeating the same question twice in a row. Generate
-  questions with code rather than writing a fixed list.
-- **The game is made of this drawing.** Start from what the child drew: list every
-  character and thing in it, and what is special about it (letters with faces, six friends
-  holding hands, a word the child wrote). The play grows out of that list, and the
-  child's own characters are what the child moves, feeds, sorts, counts or spells with.
-  No emoji, clip art or stock pictures. Cards are only for what the drawing cannot give
-  (a number, a coin, a letter that is not drawn). Test: if another child's drawing would
-  give the same game with the characters swapped, it is not made of this drawing; plan
-  again.
-- **Use most of the drawing.** If the child drew sixteen characters, the game has room
-  for most of them, not three. Each one that is in the game moves by itself (`anim`).
+  questions with code rather than writing a fixed list. How much content (how many words,
+  which numbers) comes from the parent: ask, do not guess. A list the child knows by heart
+  after one round is too short.
+- **It is a game on paper.** This is the whole idea of the project. The child's paper is
+  the board: the play happens on it, among the things the child drew. No panels, boards,
+  grids of slots or worksheet layouts over it; nothing that hides the drawing. A place to
+  drop an answer is a spot on the paper, drawn like the child would draw it.
+- **The game is made of this drawing.** Start from what the child drew: every character
+  and thing in it, and what is special about it (letters with faces, six friends holding
+  hands, a word the child wrote). The play grows out of that, and the child's own
+  characters are what the child moves, feeds, sorts, counts or spells with. Test: if
+  another child's drawing would give the same game with the characters swapped, plan again.
+- **Everything new looks like the same child drew it.** Missing pieces of a set, new
+  characters, objects for the words: same pens, same line, same kind of faces, same paper.
+  No emoji, no polished illustrations. Pictures from a free library are the exception
+  when they are needed for meaning; make them fit the paper (`workflow.md`, step 5).
 - **A wrong answer is never punished.** The character looks puzzled or shakes, and the
   child tries again; after two misses on the same question, show a hint (count the dots
   out loud in a bubble, highlight the right card). Record it as wrong the first time.
 - **Small children cannot read well.** Keep every text short (under about 12 Chinese
   characters or 6 English words). Use numbers, pictures and the characters' actions more
-  than words. There is no voice.
+  than words. Do not use the browser's synthetic voice (speechSynthesis): it sounds creepy
+  to children.
 - **It ends as a story.** When the time is up the characters finish the story by
-  themselves (the fish swim home, the bird flies to its nest). Write it with `G.end`.
-- **The parent sees what happened.** Call `G.record` for every answer, with a skill name
+  themselves (the fish swim home, the bird flies to its nest). Write it with `KPG.end`.
+- **The parent sees what happened.** Call `KPG.record` for every answer, with a skill name
   the parent understands ("Addition within 10", "两位数减法") and the item
   ("7+?=10"). The report groups by skill.
 
@@ -53,6 +59,9 @@ them, or do what the parent asked instead.
 | Clock | set the hands so a character is on time (the shop opens at 3, the fish wake at half past 7) | telling time |
 | Shop | pay for things from the drawing with coins and notes, and get the change right | money, adding and taking away in real use |
 | Pattern | continue the row or fill the gap so the parade, the necklace or the fence comes out right | patterns, sequences, early reasoning |
+
+Characters feel alive when they react: a face when picked up, happy when right, puzzled
+when wrong, a small movement while they wait. Nice to have, not required.
 
 If the parent described their own idea ("she mixes up b and d", "times tables for 3"),
 build that, under the same requirements.

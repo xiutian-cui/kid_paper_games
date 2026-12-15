@@ -4,7 +4,7 @@
   layout BOOK                           check book.json, write layout_preview.png
   page BOOK ID [ID ...]                 build pages (all pages if no ID)
   book BOOK                             build every page and the final PDF(s)
-  game page|cut|build GAME              drawing games, see docs/game/
+  game GAME                            bundle a drawing game into game.html, see docs/game/
 """
 import argparse
 import os
@@ -200,7 +200,6 @@ def main(argv=None):
     p = sub.add_parser("book")
     p.add_argument("book")
     p = sub.add_parser("game")
-    p.add_argument("step", choices=["page", "cut", "build"])
     p.add_argument("game", help="work/<id>/game.json")
     a = ap.parse_args(argv)
     if not a.cmd:
