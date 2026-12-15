@@ -44,6 +44,7 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 - 孩子玩得开心的话，可以[请我喝杯咖啡](https://buymeacoffee.com/xiutiancui) ☕，完全自愿。
 - 这是个人项目，不保证回复 Issue。欢迎 fork 了自己改。
 - MIT 许可证，按原样提供，不作任何担保（见 [LICENSE](LICENSE)）。
+- 东西都是你用这个工具自己做的，内容由你负责，包括里面用到的图片和角色。给自家孩子玩就好；要公开分享，先确认你有权分享。
 - 打印出来的每页底部有一行小字写着本项目的名字和地址。
 
 ---
@@ -110,4 +111,5 @@ from the official repository: https://github.com/xiutian-cui/kid_paper_games
 - If your kids enjoyed it, you can [buy me a coffee](https://buymeacoffee.com/xiutiancui) ☕. Entirely optional.
 - This is a personal project; issues may not get a reply. Forks are welcome.
 - MIT licensed, provided "as is", without warranty (see [LICENSE](LICENSE)).
+- You make everything yourself with this tool, and you are responsible for what you make, including any pictures and characters in it. It is meant for your own children; before sharing anything publicly, make sure you have the right to.
 - Each printed page carries a small line with this project's name and address.

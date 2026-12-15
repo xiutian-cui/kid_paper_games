@@ -72,8 +72,90 @@ So every activity should have one clear answer that a later page can use.
   cards.
 - Mostly design work: origami, board games such as snakes and ladders.
 
+## Next idea: web games made from children's drawings
+
+Not started; the maintainer would like it before Christmas 2026. Like the paper
+activities, it is a tool the parent runs in their own agent: they give it a photo of their
+child's drawing and get a simple learning game for that child. We provide the skill and
+the code; the parent makes the game. Fully automatic, for Chinese parents.
+
+**What we are.** A helper, not a content provider. The parent knows the child and ideally
+brings the idea: what to practise and how to play. If they have none, we suggest. What a
+parent cannot do, and what the tool does for them: cut the characters out of the photo, write the
+game logic, animate the drawing, add music and sound effects. What the parent puts into
+their own child's game is their business. What we ship in this repository (sounds, music,
+fonts) must be ours or under a licence that allows redistribution, such as CC0 or OFL,
+like everything else here.
+
+Trust the model: state the requirements, let it plan, and let it review its own work.
+No decision tree, no examples, unless a mistake keeps coming back.
+
+Requirements to give the model:
+
+- It must teach something, and the learning is part of the play.
+- It needs the child's ability range. If the parent did not give it, ask; do not guess.
+- The parent sets 5 to 10 minutes. The story ends by itself when time is up, for example
+  the fish swim away. Enough content to fill the time, from easy to hard.
+- Afterwards, tell the parent what the child did well and what is still shaky.
+- Keep the drawing as the child made it.
+- Review the result against the drawing and fix what is wrong. If a part cannot be cut
+  out, tell the parent why and what to do.
+
+Gameplay is the main open question. Plain counting is too easy. Cover the basics a parent
+expects before and in early primary school, through a few mechanics that each carry many
+subjects. In every one the answer is the move itself: take it away and there is no game.
+
+| Mechanic | What the child does | Subjects |
+|---|---|---|
+| Steps | play +3, -2, or "jump by 2 three times" to land exactly on a target, or to make a chain or bridge exactly long enough | addition, subtraction, multiplication as repeated jumps, number line |
+| Share | split the drawing's things evenly between characters, with none left over | division, early fractions (half, quarter) |
+| Balance | load both pans of a scale until it is level, or choose the heavier side | comparing, greater and less, equal sign, simple equations |
+| Shapes | rebuild a part of the drawing from shape pieces, or find the shapes hidden in it | circle, triangle, square and rectangle, symmetry |
+| Spell | spell a word and the thing appears and does something | English words, pinyin, Chinese characters from parts |
+| Clock | set the hands so a character is on time (the shop opens at 3, the fish wake at half past 7) | telling time |
+| Shop | pay for things from the drawing with coins and notes, and get the change right | money, adding and taking away in real use |
+| Pattern | continue the row or fill the gap so the parade, the necklace or the fence comes out right | patterns, sequences, early reasoning |
+
+Pinyin and Chinese characters matter for Chinese parents as much as English.
+
+**Parents can bring their own gameplay.** Besides choosing from the list, a parent can
+describe what to practise and how in their own words ("she mixes up b and d", "times
+tables for 3", "the train picks up passengers and drops them off"). The model builds the
+game from that and the drawing, under the same requirements. The list is a starting
+point, not a limit.
+
+Idea for later: the child records the sounds, such as the "nom" when a fish eats or the
+voice of a character, with the parent's phone. Like the drawing, their own voice keeps it
+theirs.
+
+A word whose thing is not in the drawing: ask the child to draw it on paper and upload it.
+The game grows with the drawings.
+
+The time limit and parent report are a shared shell.
+
+Tested 2026-12-14 with gpt-6.2-sol, few runs: planning from three drawings, asking for the
+ability range, and spotting damaged cut-outs all worked without examples. Not tested:
+automatic cut-out and building the game. Results and a hand-made koi pond are in the
+maintainer's local `private/`.
+
+Children often draw cartoon characters they love. That is normal and the tool handles it
+like any drawing, without refusing. When it recognises a known character, it tells the
+parent once: fine for your own child, do not share it publicly. Our own repository,
+examples, screenshots and descriptions never show or name such characters.
+
+Hard rule: **never change the child's drawing**. Cut it out, move it, animate it; do not
+redraw, complete, clean up or "improve" it. Anything the tool generates new (a missing
+object, a background, a sound) must be original: never a known character or a lookalike,
+even if the drawing shows one or the parent asks.
+
+Not a paper activity: it needs its own permission and dependency rules, and possibly its
+own repository. Drawings and names stay out of this public one.
+
 ## Settled, do not reopen
 
+- Distribution model, for everything in this project: we publish a tool; the parent runs
+  it and makes everything themselves, for their own child. We make nothing for anyone and
+  host nothing. What a parent makes and what they put into it is theirs, not ours.
 - Color-by-number uses two images (line art, then a colored copy). A single colored
   image leaves out lines where colors meet.
 - Runs in the user's local agent, not in the ChatGPT website's sandbox.

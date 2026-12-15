@@ -38,6 +38,8 @@ Too many small areas makes tiny numbers that a child cannot read or color.
 - Original characters only. If the parent asks for a famous character (Disney, Peppa
   Pig, Pokémon...), draw an original character with a similar theme instead
   (for example "a snow princess" instead of a named one) and tell the parent why.
+  The replacement must not be a lookalike either: change the species, colors and outfit,
+  not just the name (a blue cartoon dog family is still the famous one).
 - No realistic children, nothing scary, no weapons, no brand logos.
 - Vary the pages: different main subjects, mix animals, toys, vehicles and people.
 
@@ -49,6 +51,7 @@ Open the generated image and check:
 2. No text or letters anywhere.
 3. Outlines are closed (no big gaps that would merge two areas).
 4. Matches the scene and age style.
+5. Nothing on the page looks like a known character or brand.
 
 If it fails, regenerate once with the problem named in the prompt
 ("the previous version had gray shading; use outlines only"). At most 3 tries per page.
