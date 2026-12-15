@@ -15,9 +15,16 @@ the parent's idea. There is no template; these are the requirements.
   parent said.
 - **Enough for 10 minutes** without repeating the same question twice in a row. Generate
   questions with code rather than writing a fixed list.
-- **The drawing is the star.** The child's characters do the moving, eating, jumping and
-  reacting. Everything the child taps or drags should come from the drawing or be a
-  simple card (a number, a letter, a coin).
+- **The game is made of this drawing.** Start from what the child drew: list every
+  character and thing in it, and what is special about it (letters with faces, six friends
+  holding hands, a word the child wrote). The play grows out of that list, and the
+  child's own characters are what the child moves, feeds, sorts, counts or spells with.
+  No emoji, clip art or stock pictures. Cards are only for what the drawing cannot give
+  (a number, a coin, a letter that is not drawn). Test: if another child's drawing would
+  give the same game with the characters swapped, it is not made of this drawing; plan
+  again.
+- **Use most of the drawing.** If the child drew sixteen characters, the game has room
+  for most of them, not three. Each one that is in the game moves by itself (`anim`).
 - **A wrong answer is never punished.** The character looks puzzled or shakes, and the
   child tries again; after two misses on the same question, show a hint (count the dots
   out loud in a bubble, highlight the right card). Record it as wrong the first time.
@@ -52,6 +59,7 @@ build that, under the same requirements.
 
 ## Before you write code
 
-Write the plan for the parent in a few lines: what the child practises, what they do on
-screen, how it gets harder, how it ends. If the parent asked to see the plan first, wait
-for their answer; otherwise go ahead.
+Show the parent the plan in a few lines, in their language: which characters from the
+drawing play which role, what the child practises, what they do on screen, how it gets
+harder, how it ends. Then wait for their answer; they know the child and the drawing.
+Change the plan if they ask, and only then cut and write.

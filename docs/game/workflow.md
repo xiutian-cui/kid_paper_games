@@ -51,10 +51,14 @@ paper corners off `photo_view.png` and add them, then run `page` again:
 Order: top-left, top-right, bottom-right, bottom-left. `page.png` should now show only the
 paper, upright. Everything from here on uses `page.png` coordinates.
 
-## 4. Choose the parts and cut them out
+## 4. Plan the game with the parent
 
-Look at `page_grid.png`. Every thing that will move or react in the game is a part. Add
-them to game.json:
+Read `docs/game/design.md`. Look at `page.png`, plan the game from what is in this
+drawing, show the parent the plan and wait for their answer.
+
+## 5. Choose the parts and cut them out
+
+Look at `page_grid.png`. Every thing the plan uses is a part. Add them to game.json:
 
 ```json
 "parts": [
@@ -103,12 +107,12 @@ the part at it with `"image": "fish_a_fixed.png"`. The game centres it where the
 was. Never turn anything into a known character or a lookalike, even if the drawing
 shows one or the parent asks.
 
-## 5. Write the game
+## 6. Write the game
 
-Plan the play with `design.md`, then write `work/<id>/game.js` against
-`docs/game/runtime.md`. The parts are already on the stage where the child drew them.
+Write `work/<id>/game.js` for the agreed plan, against `docs/game/runtime.md`. The parts
+are already on the stage where the child drew them.
 
-## 6. Build and check
+## 7. Build and check
 
 Run `python3 -m kpg game build work/<id>/game.json`. It writes `work/<id>/game.html`, one
 file with everything inside; it works offline and needs no server. If `node` is installed,
@@ -121,13 +125,15 @@ would play it, step by step from the start screen to the ending:
   moves the game offers?
 - Can the child get stuck (a card lost under a part, nothing to tap, a question repeating
   forever)?
+- Is the drawing the game? The child's characters carry the play; nothing in it would
+  survive swapping in another drawing.
 - Does the difficulty match what the parent said, start easy and grow?
 - Is there enough play for the longest time the parent can pick (10 minutes)?
 - Does the ending run when time is up, and does every answer call `G.record`?
 
 Fix what you find and build again. If you can open a browser, also play it yourself.
 
-## 7. Hand it over
+## 8. Hand it over
 
 Tell the parent, in their language and briefly:
 
