@@ -5,6 +5,7 @@
   page BOOK ID [ID ...]                 build pages (all pages if no ID)
   book BOOK                             build every page and the final PDF(s)
   game GAME                            bundle a drawing game into game.html, see docs/game/
+  play GAME [--port N]                 serve game.html on the home network for a tablet
 """
 import argparse
 import os
@@ -201,6 +202,9 @@ def main(argv=None):
     p.add_argument("book")
     p = sub.add_parser("game")
     p.add_argument("game", help="work/<id>/game.json")
+    p = sub.add_parser("play")
+    p.add_argument("game", help="work/<id>/game.json")
+    p.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
     if not a.cmd:
         ap.print_help()
@@ -213,6 +217,9 @@ def main(argv=None):
         if a.cmd == "game":
             from . import game
             return game.main(a)
+        if a.cmd == "play":
+            from . import play
+            return play.main(a)
         return {"doctor": cmd_doctor, "layout": cmd_layout, "page": cmd_page, "book": cmd_book}[a.cmd](a)
     except (layout.BookError, fonts.FontError, ValueError) as e:
         print("ERROR:", e)

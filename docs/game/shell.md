@@ -1,7 +1,8 @@
 # The parent shell (what game.js gets)
 
 `python3 -m kpg game work/<id>/game.json` wraps your game in a fixed shell and writes one
-offline file, `work/<id>/game.html`. The shell owns the parent's side: the start screen
+offline file, `work/<id>/game.html`. `python3 -m kpg play work/<id>/game.json` serves it
+to a tablet on the home network (`workflow.md`, step 9). The shell owns the parent's side: the start screen
 where the parent sets 3 to 10 minutes, the timer, the ending, the lock after the game, and
 the report behind a small sum for the parent. Do not build any of that yourself.
 

@@ -65,6 +65,19 @@ def game(tmp):
             sys.exit("FAILED: game.html lacks %s" % needle)
 
 
+def qr_code():
+    """QR codes have the right size and the fixed patterns where scanners look for them."""
+    sys.path.insert(0, REPO)
+    from kpg import qr
+    for text, size in (("HELLO", 21), ("http://192.168.1.23:8765/", 25), ("x" * 100, 41)):
+        m = qr.matrix(text)
+        if len(m) != size or not all(len(r) == size for r in m):
+            sys.exit("FAILED: QR for %d chars is %d wide, expected %d" % (len(text), len(m), size))
+        for cx, cy in ((3, 3), (size - 4, 3), (3, size - 4)):
+            if not (m[cy][cx] and not m[cy - 2][cx] and m[cy - 3][cx]):
+                sys.exit("FAILED: QR finder pattern missing")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     run("doctor", "--language", "zh")
@@ -91,6 +104,7 @@ def main():
                     if mode == "numbers" and "{'red': 1, 'green': 1, 'blue': 1}" not in out:
                         sys.exit("FAILED: wrong colors or areas in %s" % d)
         game(tmp)
+        qr_code()
     print("ALL OK")
 
 

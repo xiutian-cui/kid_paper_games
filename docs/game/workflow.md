@@ -126,9 +126,15 @@ If you can open a browser, play it yourself. Build again after every fix.
 
 Tell the parent, in their language and briefly:
 
-- where `game.html` is, and that it works offline in a browser on the computer. iPhone and
-  iPad cannot run a game from a local file (Safari and the Files preview do not run its
-  scripts), so on a tablet it needs another way for now
+- how the child plays it. Small children play best with a finger, on a tablet or phone:
+  run `python3 -m kpg play work/<id>/game.json` and leave it running. It serves the game
+  on the home network only and shows a QR code (in the terminal, in
+  `work/<id>/play-qr.png` and at `http://localhost:8765/qr`); the tablet scans it with its
+  camera and plays in the browser. Both must be on the same Wi-Fi, and the computer stays
+  on while the child plays; Ctrl+C stops it. If the computer asks whether Python may
+  accept incoming connections, the parent allows it. On the computer itself, `game.html`
+  also opens directly in a browser. (iPhone and iPad cannot run a game from a local file,
+  so sending them the file does not work.)
 - what the game practises and how the child plays it, in two sentences
 - that they set the time on the start screen; when time is up the story ends and the game
   locks until a parent unlocks it; the results are behind a small sum for the parent
