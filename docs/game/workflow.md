@@ -116,6 +116,7 @@ fix what you find:
   look like the same child drew it?
 - Does every question have exactly one right answer that the child can reach? Can the
   child get stuck anywhere?
+- Is there any text the child would have to read? Remove it; show it instead.
 - Is the level what the parent described, easy at first and growing? Is there enough for
   10 minutes without repeating?
 - Does every answer call `KPG.record`, and does the ending run when time is up?

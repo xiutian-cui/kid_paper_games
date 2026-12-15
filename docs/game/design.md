@@ -33,10 +33,14 @@ the parent's idea. There is no template; these are the requirements.
 - **A wrong answer is never punished.** The character looks puzzled or shakes, and the
   child tries again; after two misses on the same question, show a hint (count the dots
   out loud in a bubble, highlight the right card). Record it as wrong the first time.
-- **Small children cannot read well.** Keep every text short (under about 12 Chinese
-  characters or 6 English words). Use numbers, pictures and the characters' actions more
-  than words. Do not use the browser's synthetic voice (speechSynthesis): it sounds creepy
-  to children.
+- **No words on screen.** The child cannot read instructions, in Chinese or any other
+  language. Show, never tell: a quantity is that many things (the fish has eaten two pearls
+  and wants five: two pearls in its belly, three empty bubbles beside it), a request is a
+  character looking at or reaching for something, and the first move is demonstrated (a
+  hand drags a piece once, slowly, then lets the child try). The only symbols are the ones
+  being learned: the letters of a spelling game, the digits of a number game, and only if
+  the parent said the child knows them. Do not use the browser's synthetic voice
+  (speechSynthesis): it sounds creepy to children.
 - **It ends as a story.** When the time is up the characters finish the story by
   themselves (the fish swim home, the bird flies to its nest). Write it with `KPG.end`.
 - **The parent sees what happened.** Call `KPG.record` for every answer, with a skill name
