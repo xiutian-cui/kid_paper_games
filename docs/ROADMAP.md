@@ -87,9 +87,6 @@ their own child's game is their business. What we ship in this repository (sound
 fonts) must be ours or under a licence that allows redistribution, such as CC0 or OFL,
 like everything else here.
 
-Trust the model: state the requirements, let it plan, and let it review its own work.
-No decision tree, no examples, unless a mistake keeps coming back.
-
 Requirements to give the model:
 
 - It must teach something, and the learning is part of the play.
@@ -134,7 +131,7 @@ The game grows with the drawings.
 The time limit and parent report are a shared shell.
 
 Tested 2026-12-14 with gpt-6.2-sol, few runs: planning from three drawings, asking for the
-ability range, and spotting damaged cut-outs all worked without examples. Not tested:
+ability range, and spotting damaged cut-outs all worked. Not tested:
 automatic cut-out and building the game. Results and a hand-made koi pond are in the
 maintainer's local `private/`.
 
