@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="/*LANG*/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>/*TITLE*/</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2a2a;touch-action:none;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#subtitle{position:fixed;left:50%;top:3vh;transform:translateX(-50%);max-width:86vw;padding:.5em 1em;border-radius:1em;
+  background:rgba(255,250,235,.94);color:#3a2614;font-size:clamp(20px,3.6vw,34px);font-weight:700;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transition:opacity .4s;pointer-events:none}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,20,10,.55);z-index:10}
+.panel[hidden]{display:none}
+.box{background:#fff8e6;color:#3a2614;border-radius:22px;padding:28px 32px;min-width:280px;max-width:min(560px,90vw);max-height:84vh;overflow:auto;
+  box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center}
+h1{font-size:30px;margin:0 0 6px} h2{font-size:18px;margin:0 0 18px;color:#8a6a48;font-weight:600}
+h3{font-size:18px;margin:16px 0 4px;text-align:left} .box p,.box li{text-align:left;font-size:16px;line-height:1.5;margin:2px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:17px}
+button{font:inherit;font-size:16px;border:2px solid #5a3d22;background:#fff;color:#3a2614;border-radius:12px;padding:8px 14px;cursor:pointer}
+button.on{background:#f6b73c} .big{font-size:20px;padding:12px 22px;margin-top:14px;background:#6cc070;color:#fff;border-color:#3f8a43}
+#mins{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+input{font:inherit;font-size:24px;width:120px;text-align:center;border:2px solid #5a3d22;border-radius:10px;padding:6px}
+#bye-msg{font-size:28px;font-weight:700;margin:6px 0 10px}
+.small{font-size:14px;color:#8a6a48;margin-top:16px}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="subtitle"></div>
+
+<div class="panel" id="setup" hidden><div class="box">
+  <h1 id="title"></h1><h2 data-t="setup"></h2>
+  <div class="row"><span data-t="minutes"></span><div id="mins"></div></div>
+  <div class="row"><span data-t="sound"></span><button id="snd"></button></div>
+  <div class="row"><span data-t="music"></span><button id="mus"></button></div>
+  <button class="big" id="go" data-t="start"></button>
+</div></div>
+
+<div class="panel" id="bye" hidden><div class="box">
+  <div id="bye-msg"></div>
+  <button id="bye-parent" data-t="parent"></button>
+</div></div>
+
+<div class="panel" id="gate" hidden><div class="box">
+  <h2 data-t="gate"></h2><div id="gate-q" style="font-size:30px;font-weight:700;margin:8px 0 12px"></div>
+  <input id="gate-in" inputmode="numeric" autocomplete="off"> <button id="gate-ok" data-t="ok"></button>
+  <p id="gate-msg" style="text-align:center;color:#c0392b"></p>
+</div></div>
+
+<div class="panel" id="report" hidden><div class="box">
+  <h1 data-t="report"></h1><div id="rep-body"></div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button id="rep-again" data-t="again"></button><button id="rep-close" data-t="close"></button></div>
+</div></div>
+
+<div class="panel" id="lock" hidden><div class="box">
+  <div id="lock-msg" style="font-size:20px;margin-bottom:14px"></div>
+  <button id="lock-unlock" data-t="unlock"></button>
+</div></div>
+
+<script>window.KPG_CONFIG = /*CONFIG*/;</script>
+<script>
+/*RUNTIME*/
+</script>
+<script>
+window.KPG_GAME = function () {
+/*GAME*/
+};
+</script>
+</body>
+</html>

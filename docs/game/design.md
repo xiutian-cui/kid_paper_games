@@ -1,0 +1,57 @@
+# Designing the game
+
+The parent wants their child to learn something; the child wants to play with their own
+drawing. A good game gives both at once. Plan it yourself from the drawing, the child and
+the parent's idea. There is no template; these are the requirements.
+
+## Requirements
+
+- **It teaches something, and the learning is the play.** The answer is a move in the
+  game (drag the right card to the fish, put the right number of shells in each boat), not
+  a quiz on top of a cartoon. Take the learning away and there should be no game left.
+- **The child's level, as the parent described it.** Start a little below it, so the first
+  minute is easy and the child learns how to play. Then step up: after two or three right
+  in a row, a little harder; after a miss, a little easier. Never far beyond what the
+  parent said.
+- **Enough for 10 minutes** without repeating the same question twice in a row. Generate
+  questions with code rather than writing a fixed list.
+- **The drawing is the star.** The child's characters do the moving, eating, jumping and
+  reacting. Everything the child taps or drags should come from the drawing or be a
+  simple card (a number, a letter, a coin).
+- **A wrong answer is never punished.** The character looks puzzled or shakes, and the
+  child tries again; after two misses on the same question, show a hint (count the dots
+  out loud in a bubble, highlight the right card). Record it as wrong the first time.
+- **Small children cannot read well.** Keep every text short (under about 12 Chinese
+  characters or 6 English words). Use numbers, pictures and the characters' actions more
+  than words. There is no voice.
+- **It ends as a story.** When the time is up the characters finish the story by
+  themselves (the fish swim home, the bird flies to its nest). Write it with `G.end`.
+- **The parent sees what happened.** Call `G.record` for every answer, with a skill name
+  the parent understands ("Addition within 10", "两位数减法") and the item
+  ("7+?=10"). The report groups by skill.
+
+## Plays that work
+
+Plain counting is too easy for most children who can play a game. These mechanics carry
+most of what parents want before and in early primary school. Use them freely, combine
+them, or do what the parent asked instead.
+
+| Mechanic | What the child does | Subjects |
+|---|---|---|
+| Steps | play +3, -2, or "jump by 2 three times" to land exactly on a target, or to make a chain or bridge exactly long enough | addition, subtraction, multiplication as repeated jumps, number line |
+| Share | split the drawing's things evenly between characters, with none left over | division, early fractions (half, quarter) |
+| Balance | load both pans of a scale until it is level, or choose the heavier side | comparing, greater and less, equal sign, simple equations |
+| Shapes | rebuild a part of the drawing from shape pieces, or find the shapes hidden in it | circle, triangle, square and rectangle, symmetry |
+| Spell | spell a word and the thing appears and does something | English words, pinyin, Chinese characters from parts |
+| Clock | set the hands so a character is on time (the shop opens at 3, the fish wake at half past 7) | telling time |
+| Shop | pay for things from the drawing with coins and notes, and get the change right | money, adding and taking away in real use |
+| Pattern | continue the row or fill the gap so the parade, the necklace or the fence comes out right | patterns, sequences, early reasoning |
+
+If the parent described their own idea ("she mixes up b and d", "times tables for 3"),
+build that, under the same requirements.
+
+## Before you write code
+
+Write the plan for the parent in a few lines: what the child practises, what they do on
+screen, how it gets harder, how it ends. If the parent asked to see the plan first, wait
+for their answer; otherwise go ahead.

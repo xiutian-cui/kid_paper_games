@@ -74,7 +74,8 @@ So every activity should have one clear answer that a later page can use.
 
 ## Next idea: web games made from children's drawings
 
-Not started; the maintainer would like it before Christmas 2026. Like the paper
+First version 2026-12-14: `skills/drawing-game`, `docs/game/`, `kpg/game.py` and the
+browser runtime; not yet tried by an outside agent. Wanted before Christmas 2026. Like the paper
 activities, it is a tool the parent runs in their own agent: they give it a photo of their
 child's drawing and get a simple learning game for that child. We provide the skill and
 the code; the parent makes the game. Fully automatic, for Chinese parents.
@@ -134,8 +135,8 @@ The game grows with the drawings.
 The time limit and parent report are a shared shell.
 
 Tested 2026-12-14 with gpt-6.2-sol, few runs: planning from three drawings, asking for the
-ability range, and spotting damaged cut-outs all worked without examples. Not tested:
-automatic cut-out and building the game. Results and a hand-made koi pond are in the
+ability range, and spotting damaged cut-outs all worked without examples. The synthetic voice
+(speechSynthesis) sounded creepy, so games have captions and bubbles but no voice. Results and a hand-made koi pond are in the
 maintainer's local `private/`.
 
 Children often draw cartoon characters they love. That is normal and the tool handles it
@@ -143,10 +144,11 @@ like any drawing, without refusing. When it recognises a known character, it tel
 parent once: fine for your own child, do not share it publicly. Our own repository,
 examples, screenshots and descriptions never show or name such characters.
 
-Hard rule: **never change the child's drawing**. Cut it out, move it, animate it; do not
-redraw, complete, clean up or "improve" it. Anything the tool generates new (a missing
-object, a background, a sound) must be original: never a known character or a lookalike,
-even if the drawing shows one or the parent asks.
+Keep the child's drawing recognisably theirs. Light repair of a cut-out is fine when it
+looks broken (ragged edges, a fin cut off, a hole), in the child's own style. The one hard
+limit is copyright: no repair or anything generated new (a missing object, a background, a
+sound) may become a known character or a lookalike, even if the drawing shows one or the
+parent asks.
 
 Not a paper activity: it needs its own permission and dependency rules, and possibly its
 own repository. Drawings and names stay out of this public one.
