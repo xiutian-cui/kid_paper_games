@@ -77,8 +77,7 @@ So every activity should have one clear answer that a later page can use.
 First version 2026-12-14: `skills/drawing-game`, `docs/game/` and a fixed parent shell
 (`kpg/game.py`, `kpg/game_shell.html`). After two runs with gpt-6.2-sol, cut-out tools and a
 game API were dropped: the agent writes the cut-out, the pictures and the game itself; we
-give requirements and the parent shell only. Tools for agents must be a complete basis or
-nothing; a half-complete API made the agent work around it. Wanted before Christmas 2026. Like the paper
+give requirements and the parent shell only. Wanted before Christmas 2026. Like the paper
 activities, it is a tool the parent runs in their own agent: they give it a photo of their
 child's drawing and get a simple learning game for that child. We provide the skill and
 the code; the parent makes the game. Fully automatic, for Chinese parents.
@@ -90,9 +89,6 @@ game logic, animate the drawing, add music and sound effects. What the parent pu
 their own child's game is their business. What we ship in this repository (sounds, music,
 fonts) must be ours or under a licence that allows redistribution, such as CC0 or OFL,
 like everything else here.
-
-Trust the model: state the requirements, let it plan, and let it review its own work.
-No decision tree, no examples, unless a mistake keeps coming back.
 
 Requirements to give the model:
 
@@ -138,7 +134,7 @@ The game grows with the drawings.
 The time limit and parent report are a shared shell.
 
 Tested 2026-12-14 with gpt-6.2-sol, few runs: planning from three drawings, asking for the
-ability range, and spotting damaged cut-outs all worked without examples. The synthetic voice
+ability range, and spotting damaged cut-outs all worked. The synthetic voice
 (speechSynthesis) sounded creepy, so games have captions and bubbles but no voice. Results and a hand-made koi pond are in the
 maintainer's local `private/`.
 
