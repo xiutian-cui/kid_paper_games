@@ -5,8 +5,8 @@ offline file, `work/<id>/game.html`. The shell owns the parent's side: the start
 where the parent sets 3 to 10 minutes, the timer, the ending, the lock after the game, and
 the report behind a small sum for the parent. Do not build any of that yourself.
 
-Everything else is yours: write the game in plain JavaScript (canvas, DOM, CSS, Web Audio;
-no modules, no network, no outside libraries). There is no game API.
+Everything else is yours. There is no game API. Write the game in plain JavaScript (no
+modules, no network), with the bundled engine or without one.
 
 ## game.json
 
@@ -15,6 +15,9 @@ no modules, no network, no outside libraries). There is no game API.
 ```
 
 - `id`: the folder name. `title`: on the parent's start screen.
+- `engine`: `"phaser"` bundles Phaser 3.90.0 (MIT, `kpg/vendor/`) into the page as the
+  global `Phaser`. Recommended: it handles touch, scaling to any screen, drag and drop,
+  tweens and sound on tablets and phones. Leave it out for a game in plain canvas or DOM.
 - `language`: zh, en or fr, the language of the shell's screens.
 - `script` (default `game.js`) and `assets` (default `assets/`): every file under the
   assets folder is bundled into the page: pictures (png, jpg, webp, gif, svg), sounds
@@ -46,3 +49,27 @@ screen. When time is up the shell blocks all taps on the stage; only the ending 
 - `item`: the question, so the parent sees which ones were missed.
 - `first: false` for another try at the same question; "right the first time" counts
   first tries only. `help: true` if a hint was showing.
+
+## With Phaser
+
+The page is a tablet or phone screen in either orientation, or a computer. Let Phaser fit
+the paper to it and draw into the shell's stage:
+
+```js
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: KPG.stage,
+  backgroundColor: "#2a2a2a",
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: 1600, height: 1200 },
+  scene: { preload, create, update },
+});
+function preload() {
+  for (const [key, url] of Object.entries(KPG.assets)) {
+    if (/\.(png|jpe?g|webp|gif|svg)$/i.test(key)) this.load.image(key, url);
+    else if (/\.(mp3|ogg|wav|m4a)$/i.test(key)) this.load.audio(key, url);
+  }
+}
+```
+
+Use the paper's own size and shape for `width` and `height`. Start the play in
+`KPG.start`, not in `create`: the parent's start screen is still up while the scene loads.

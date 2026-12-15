@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMAGES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 OTHER = {".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav",
          ".m4a": "audio/mp4", ".json": "application/json", ".txt": "text/plain"}
+ENGINES = {"phaser": "phaser.min.js"}   # bundled in kpg/vendor, see the licence files there
 MAX_SIDE = 2000           # pictures larger than this are scaled down when bundled
 
 
@@ -38,6 +39,8 @@ def load(path):
         raise GameError('game.json needs "id"')
     if g.get("language", "zh") not in ("zh", "en", "fr"):
         raise GameError('"language" must be zh, en or fr')
+    if g.get("engine", "none") not in ("none",) + tuple(ENGINES):
+        raise GameError('"engine" must be "phaser" or left out')
     return g
 
 
@@ -104,7 +107,12 @@ def build(g):
         warnings.append("node not found: the game script was not syntax-checked")
     config = {"id": g["id"], "title": g.get("title", ""), "language": g.get("language", "zh"),
               "assets": files}
+    engine = ""
+    if g.get("engine", "none") in ENGINES:
+        with open(os.path.join(HERE, "vendor", ENGINES[g["engine"]]), encoding="utf-8") as f:
+            engine = f.read().replace("</script", "<\\/script")
     html = (shell.replace("/*TITLE*/", _html(g.get("title", "")))
+                 .replace("/*ENGINE*/", engine)
                  .replace("/*LANG*/", g.get("language", "zh"))
                  .replace("/*CONFIG*/", json.dumps(config, ensure_ascii=False).replace("</", "<\\/"))
                  .replace("/*GAME*/", code.replace("</script", "<\\/script")))

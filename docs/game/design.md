@@ -29,7 +29,7 @@ the parent's idea. There is no template; these are the requirements.
 - **Everything new looks like the same child drew it.** Missing pieces of a set, new
   characters, objects for the words: same pens, same line, same kind of faces, same paper.
   No emoji, no polished illustrations. Pictures from a free library are the exception
-  when they are needed for meaning; make them fit the paper (`workflow.md`, step 5).
+  when they are needed for meaning; make them fit the paper (`workflow.md`, step 6).
 - **A wrong answer is never punished.** The character looks puzzled or shakes, and the
   child tries again; after two misses on the same question, show a hint (count the dots
   out loud in a bubble, highlight the right card). Record it as wrong the first time.
@@ -71,4 +71,4 @@ build that, under the same requirements.
 Show the parent the plan in a few lines, in their language: which characters from the
 drawing play which role, what the child practises, what they do on screen, how it gets
 harder, how it ends. Then wait for their answer; they know the child and the drawing.
-Change the plan if they ask, and only then cut and write.
+After they agree, show a quick prototype and wait again (`workflow.md`, steps 3 and 4).

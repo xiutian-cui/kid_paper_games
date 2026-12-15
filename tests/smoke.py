@@ -52,6 +52,13 @@ def game(tmp):
     if "2 assets" not in out:
         sys.exit("FAILED: game assets:\n" + out)
     html = open(os.path.join(d, "game.html"), encoding="utf-8").read()
+    if "Phaser" in html:
+        sys.exit("FAILED: Phaser bundled without being asked for")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"id": "smoke", "title": "Test", "language": "en", "engine": "phaser"}, f)
+    run("game", path)
+    if "Phaser" not in open(os.path.join(d, "game.html"), encoding="utf-8").read():
+        sys.exit("FAILED: Phaser not bundled")
     for needle in ('"letters/a.png": "data:image/png;base64,', '"paper.png": "data:image/webp;base64,',
                    "Test &amp; &lt;play&gt;", '<html lang="fr">', 'item: "<\\/script>"'):
         if needle not in html:
