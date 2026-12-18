@@ -4,7 +4,7 @@
 
 我家孩子想要涂色本，我就给孩子做了一个能自己出涂色本的小工具，顺便分享出来。你可以用它给自己的孩子做。
 
-现在有：**自由涂色**和**数字涂色**。迷宫、数学题这些，等我家孩子想玩了再加。
+现在有：**自由涂色**、**数字涂色**和**连点画**。迷宫、数学题这些，等我家孩子想玩了再加。
 
 你不用自己操作。装好 Codex（或者其他能运行 Python、能生成图片的 AI agent），把这个仓库交给它，它会先问你几个问题，然后生成图、排版，最后交给你一份 PDF，打印出来就能用。
 
@@ -30,6 +30,7 @@
 |---|---|
 | `skills/coloring-free` | 自由涂色：只有线稿，每页有标题和写名字的横线 |
 | `skills/coloring-numbers` | 数字涂色：每块印数字，角上有颜色对照表，另附答案 PDF |
+| `skills/dot-to-dot` | 连点画：外轮廓换成带编号的点，形象和点数由你定，另附连好的答案 PDF |
 | `skills/drawing-game` | 画变游戏：把孩子的一张画做成在这张纸上玩的学习小游戏，平板扫码就能玩。要和 agent 来回改几轮 |
 
 - **页面文字只支持三种语言：中文、英文、法文**，另外可以选中英双语。用别的语言跟 agent 说话，页面会用英文。
@@ -58,7 +59,7 @@ agent 能做什么、不能做什么，写在 [PERMISSIONS.md](PERMISSIONS.md)�
 My kids wanted coloring books, so I made a small tool that makes them, and I'm sharing it
 in case it helps. Use it to make your own for your children.
 
-Available now: **free coloring** and **color-by-number**. Mazes, math worksheets and more
+Available now: **free coloring**, **color-by-number** and **dot-to-dot**. Mazes, math worksheets and more
 will come when my kids want them.
 
 You don't run anything yourself. Install Codex (or another AI agent that can run Python
@@ -96,6 +97,7 @@ Your computer needs Python 3. If it is missing, Codex will tell you where to get
 |---|---|
 | `skills/coloring-free` | Free coloring: line drawings, a title and a name line on each page |
 | `skills/coloring-numbers` | Color by number: numbered areas, a color key, and a separate answer-key PDF |
+| `skills/dot-to-dot` | Dot-to-dot: the outline becomes numbered dots; you choose the pictures and the number of dots; a separate answer PDF shows them finished |
 | `skills/drawing-game` | Drawing game: turns a photo of your child's drawing into a small learning game played on that paper; a tablet plays it by scanning a QR code. Expect a few rounds of changes with the agent |
 
 - **Pages support only three languages: Chinese, English and French**, plus a Chinese + English

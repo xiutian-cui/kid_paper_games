@@ -22,7 +22,7 @@ agent 应当拒绝；用户不要批准。**
 | Read the photo the parent gives / 读取家长给的照片 | only to copy it into `work/` / 只为把它拷进 `work/` |
 | Run `python3 -m kpg ...` | the scripts in `kpg/` / `kpg/` 里的脚本 |
 | Run Python scripts the agent writes in `work/` / 运行 agent 写在 `work/` 里的 Python 脚本 | drawing games only: to cut pictures apart; only installed packages, only files in `work/` / 只用于画变游戏的抠图，只用已装的包，只读写 `work/` |
-| Use the agent's own image generation / 使用 agent 自带的生图功能 | line drawings and color references; pictures for drawing games / 线稿和上色参考图；画变游戏的图 |
+| Use the agent's own image generation / 使用 agent 自带的生图功能 | line drawings, color references and dot-to-dot masks; pictures for drawing games / 线稿、上色参考图和连点画的剪影图；画变游戏的图 |
 | Read the agent's own generated-image folder / 读取 agent 自己的生图目录 | only to copy images it just made into `work/` / 只为把刚生成的图拷进 `work/` |
 | Read system font folders / 读取系统字体目录 | to find a Chinese font / 查找中文字体 |
 | Run `node --check` if Node.js is installed / 如果装了 Node.js，运行 `node --check` | only to check the syntax of a game script; never install it / 只用来检查游戏脚本语法，不安装 |

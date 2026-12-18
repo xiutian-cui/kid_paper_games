@@ -44,8 +44,8 @@ def load(path):
     b = Book()
     b.path, b.dir = path, os.path.dirname(path)
     b.mode = d.get("mode")
-    if b.mode not in ("free", "numbers"):
-        raise BookError('"mode" must be "free" or "numbers"')
+    if b.mode not in ("free", "numbers", "dots"):
+        raise BookError('"mode" must be "free", "numbers" or "dots"')
     b.language = d.get("language", "en")
     if b.language not in i18n.LANGUAGES:
         raise BookError('"language" must be one of %s' % ", ".join(i18n.LANGUAGES))
@@ -73,10 +73,17 @@ def load(path):
             raise BookError("duplicate page id %s" % pid)
         seen.add(pid)
         p = dict(p, id=pid)
-        for k in ("line", "color"):
+        for k in ("line", "color", "mask", "path"):
             if p.get(k):
                 p[k] = os.path.join(b.dir, p[k])
         p.setdefault("fixes", [])
+        if b.mode == "dots":
+            try:
+                p["dots"] = int(p.get("dots") or d.get("dots"))
+            except (TypeError, ValueError):
+                raise BookError('dots mode: give "dots" (about how many dots) for the book or page %s' % pid)
+            if not 5 <= p["dots"] <= 200:
+                raise BookError("page %s: dots must be between 5 and 200" % pid)
         b.pages.append(p)
     return b
 

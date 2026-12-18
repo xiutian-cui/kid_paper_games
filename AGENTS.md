@@ -48,4 +48,4 @@ skill in `skills/`; this file is for developing the project.
 ## Roadmap
 
 Planned activities, other ideas and settled decisions: `docs/ROADMAP.md`.
-New work is on hold since 2026-12-14.
+Dot-to-dot is in progress since 2026-12-16; other new work is on hold.

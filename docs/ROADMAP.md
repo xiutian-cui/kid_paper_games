@@ -1,7 +1,8 @@
 # Roadmap
 
-**Status: on hold since 2026-12-14.** Free coloring and color-by-number are done and
-published. Nothing below is started unless it says so, and nothing has a date.
+**Status:** free coloring and color-by-number are done and published. Work resumed
+2026-12-16 with dot-to-dot. Nothing else below is started unless it says so, and nothing
+has a date.
 
 Each new activity is one folder in `skills/`. The skill asks the parent for whatever is
 missing (age, level, pages), then produces the PDF. The rules in `AGENTS.md` and
@@ -26,13 +27,28 @@ Done when: one request produces a correct, printable book and its answer key.
 
 ### 2. Dot-to-dot
 
-Image generation plus code.
+Image generation plus code. **Started 2026-12-16:** `skills/dot-to-dot`, `docs/dots/`,
+`kpg/dots.py`. The drawing and a silhouette mask are generated; the script checks the
+page and prints PASS or FAIL so the agent can retry on its own. Next: measure the
+first-try success rate on a few subjects and tune the prompts.
 
 - Needs its own prompt: a single subject with a clear outline and no background. The
   coloring scenes have too many characters to reuse.
+- Unlike coloring, the outline must be drawn as straight segments with sharp corners
+  (about as many corners as dots), never smooth: children connect dots with straight
+  lines, so a polygon comes back exactly while a curve comes back as a rough sketch.
+  Inner details may stay round.
+- Only the big outline is dots. Inner details can be as rich as we like (fur, patterns,
+  a scarf, bells); they are printed as lines and never connected. So the prompt keeps
+  the silhouette simple and puts the complexity inside.
+- Decorations around the subject (snowflakes, stars, a moon) are fine and printed as
+  lines too, as long as they do not touch the subject: anything touching becomes part
+  of the outline. The largest separate shape is the one that gets dots.
 - Replace only the outer outline with numbered dots, always one on each corner; keep
   inner details such as eyes and mouth.
-- Dot count sets the level: about 20 for age 4, up to about 80 for older children.
+- The parent chooses the subject and the dot count; the skill asks if either is
+  missing and does not derive them from age. We ship the skill, not a level table.
+  The count is a target, not exact: within 10 dots of it is fine.
 - Trace the outline with numpy/scipy; do not add OpenCV.
 
 Done when: connecting the dots in order gives back the subject, and no numbers overlap.

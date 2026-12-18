@@ -79,7 +79,7 @@ def cmd_layout(a):
 def build_page(book, p):
     """Build one page. Writes <id>_base.png (no title) and a preview with the first title."""
     from PIL import Image, ImageDraw
-    from . import layout, lineart, numbers
+    from . import dots, layout, lineart, numbers
     if not p.get("line") or not os.path.isfile(p["line"]):
         raise SystemExit("page %s: line drawing not found: %s" % (p["id"], p.get("line")))
     lay = layout.Layout(book)
@@ -87,8 +87,13 @@ def build_page(book, p):
     art = lineart.load(p["line"], bw, bh)
     ox, oy = bx + (bw - art.w) // 2, by + (bh - art.h) // 2
     page = Image.new("RGB", (lay.w, lay.h), "white")
-    page.paste(lineart.render(art.lines).convert("RGB"), (ox, oy))
     d = ImageDraw.Draw(page)
+    if book.mode == "dots":
+        puzzle = dots.build(art, p["dots"], p.get("mask"), p.get("path"))
+        page.paste(lineart.render(puzzle.inner).convert("RGB"), (ox, oy))
+        dots.draw_puzzle(d, puzzle, ox, oy)
+    else:
+        page.paste(lineart.render(art.lines).convert("RGB"), (ox, oy))
     pages_dir = os.path.join(book.dir, "pages")
     if not os.path.isdir(pages_dir):
         os.makedirs(pages_dir)
@@ -106,6 +111,11 @@ def build_page(book, p):
         numbers.answer_image(art, colors, grid=True).save(base + "_answer_grid.png")
         counts = dict((c, sum(1 for v in colors.values() if v == c)) for c in used)
         info += ", numbered %d, colors %s" % (sum(counts.values()), counts)
+    elif book.mode == "dots":
+        lay.draw_footer(d)
+        dots.answer_image(art, puzzle).save(base + "_answer.png")
+        info = "dots %d (asked about %d)" % (len(puzzle.pts), p["dots"])
+        problems = dots.check(puzzle, p["dots"])
     else:
         lay.draw_footer(d)
     page.save(base + "_base.png", dpi=(300, 300))
@@ -113,6 +123,8 @@ def build_page(book, p):
     lay.draw_title(ImageDraw.Draw(preview), book.titles[0])
     preview.save(base + ".png", dpi=(300, 300))
     print("page %s: %s.png (%s)" % (p["id"], base, info))
+    if book.mode == "dots":
+        print("check %s: %s" % (p["id"], "FAIL\n  - " + "\n  - ".join(problems) if problems else "PASS"))
     return base
 
 
@@ -157,7 +169,7 @@ def cmd_book(a):
         out = os.path.join(book.dir, name)
         imgs[0].save(out, save_all=True, append_images=imgs[1:], resolution=300, **_pdf_info(t))
         print("book:", out, "(%d pages)" % len(imgs))
-    if book.mode == "numbers":
+    if book.mode in ("numbers", "dots"):
         imgs = []
         for p, b in zip(book.pages, bases):
             page = Image.new("RGB", (lay.w, lay.h), "white")

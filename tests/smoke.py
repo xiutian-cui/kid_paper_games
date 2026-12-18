@@ -36,6 +36,43 @@ def run(*args):
     return out
 
 
+def dots_picture(line_path, mask_path):
+    """An angular house (the subject, with a door and a window inside) and a separate star."""
+    house = [(250, 1150), (250, 600), (512, 300), (774, 600), (774, 1150)]
+    for path, mask in ((line_path, False), (mask_path, True)):
+        im = Image.new("RGB", (1024, 1280), "white")
+        d = ImageDraw.Draw(im)
+        if mask:
+            d.polygon(house, fill="black")
+        else:
+            d.polygon(house, outline="black", width=12)
+            d.rectangle((430, 900, 594, 1150), outline="black", width=12)
+            d.rectangle((330, 680, 450, 800), outline="black", width=12)
+            d.polygon([(880, 150), (910, 240), (1000, 240), (930, 290), (955, 380), (880, 325),
+                       (805, 380), (830, 290), (760, 240), (850, 240)], outline="black", width=10)
+        im.save(path)
+
+
+def dots(tmp):
+    """Dot-to-dot: the five corners become dots, the door and the star stay lines."""
+    for lang in sorted(TITLES):
+        d = os.path.join(tmp, "dots-%s" % lang)
+        os.makedirs(os.path.join(d, "raw"))
+        dots_picture(os.path.join(d, "raw", "line.png"), os.path.join(d, "raw", "mask.png"))
+        book = {"mode": "dots", "language": lang, "paper": "a4", "dots": 5, "titles": [TITLES[lang]],
+                "pages": [{"id": "p01", "line": "raw/line.png", "mask": "raw/mask.png"},
+                          {"id": "p02", "line": "raw/line.png"}]}
+        path = os.path.join(d, "book.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(book, f, ensure_ascii=False)
+        out = run("book", path)
+        if out.count("dots 5 (asked about 5)") != 2 or out.count("PASS") != 2:
+            sys.exit("FAILED: dot-to-dot house in %s" % d)
+        for name in ("book.pdf", "answers.pdf"):
+            if not os.path.isfile(os.path.join(d, name)):
+                sys.exit("FAILED: no %s for %s" % (name, d))
+
+
 def game(tmp):
     """Bundle a tiny drawing game: assets in, one offline game.html out."""
     from PIL import Image
@@ -103,6 +140,7 @@ def main():
                         sys.exit("FAILED: no book.pdf for %s" % d)
                     if mode == "numbers" and "{'red': 1, 'green': 1, 'blue': 1}" not in out:
                         sys.exit("FAILED: wrong colors or areas in %s" % d)
+        dots(tmp)
         game(tmp)
         qr_code()
     print("ALL OK")
