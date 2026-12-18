@@ -46,31 +46,57 @@ the plan with them until they are happy; only then go on. Keep the prototype's f
 
 ## 5. Make the pieces
 
-The game is played on the child's paper, by the child's characters. Get them however looks
-best:
+The game is played by the child's characters. **Generating from the drawing is the
+preferred way**: give your image generation the photo as a reference and ask for the
+character again, in the same style. A cut-out from the photo is a fallback for a quick
+prototype or when generation cannot keep the character.
 
-- **Cut them out of the photo** with your own code: Python with numpy, scipy and Pillow
-  is installed; keep your scripts in `work/<id>/`. Straighten the paper if the photo is
-  tilted. Where a character is cut out, fill the hole in the paper so it reads as plain paper.
-- **Or draw them again** with your image generation, from the photo, in the same style:
-  the same pens or crayons, the same line weight and wobble, the same faces, the same
-  paper. It must look as if the same child drew it on the same day. A polished
-  illustration is wrong, however nice.
-- **Complete the set.** If the drawing is part of a set (ten letters of an alphabet,
-  three of the five little ducks), make the missing ones in the drawing's style, using the
-  child's own as the model.
-- **Repair lightly** what looks broken after cutting (a missing piece, a ragged edge), in
-  the same style.
+- **Same child, same day.** The same pencil, the same line weight and wobble, the same
+  faces, the same details (ears, crown, paw pads). Name what makes the character itself in
+  the prompt, and what it does not have. A polished illustration is wrong, however nice.
+- **Crayon colour.** New scenery and objects (sun, clouds, trees, grass, flowers, things for
+  the play) are coloured with loose crayon scribbles, the way a child colours: not neat, not
+  filling every edge. It makes the page bright and still reads as the child's. The
+  characters keep the colours the child gave them.
+- **Animation frames.** A character that only slides and rotates looks dead. Generate a
+  sheet of poses for every action: waiting (and a blink), thinking, waving, the move itself
+  in steps (crouch, in the air, landing), happy, puzzled or shaking its head, sad or crying.
+  One sheet per action, four poses in a row, the same size, well apart on a plain white
+  background, so they cut apart cleanly and match each other. Generating poses of one action
+  together keeps them consistent.
+- **Cut the sheets apart** with your own code (Python with numpy, scipy and Pillow; scripts
+  in `work/<id>/`): white becomes transparent, the inside of a character stays opaque (close
+  small gaps in the outline before filling), extras like tears and hearts stay with their
+  pose. Keep one scale per sheet so the frames do not jump in size.
+- **Complete the set.** If the drawing is part of a set (ten letters of an alphabet, three of
+  the five little ducks), make the missing ones in the drawing's style, using the child's
+  own as the model.
+- **Symbols the play needs** (digits, +, −, =, a speech bubble) are generated too, written
+  the way a child writes them, but clearly readable and never mirrored.
+- **The paper.** Play on the child's paper when it has room. If the drawing is crowded, the
+  parent may prefer a clean sheet with the child's character and new scenery; ask.
 
 Never make anything into a known character or a lookalike, even if the drawing shows one
 or the parent asks.
 
 Put every picture and sound the game uses into `work/<id>/assets/`. Look at all of them
-next to the drawing. Anything that does not look like it belongs on this paper, make again.
-If something cannot be done well, tell the parent in one sentence what and why, and what
-would help (a flatter photo, a plain background, a darker outline).
+next to the drawing, and at each animation played in order. Anything that does not look like
+it belongs on this paper, make again. If something cannot be done well, tell the parent in
+one sentence what and why, and what would help (a flatter photo, a plain background, a
+darker outline).
 
-## 6. Other pictures and sounds
+## 6. Sounds and other pictures
+
+### Sounds
+
+Sound makes the game feel alive; add some if you can (a tap, a hop, a right and a wrong
+answer, the ending), short, soft and friendly, never scary. How is up to you, within
+`PERMISSIONS.md`: open or free libraries (Openverse also searches audio:
+`https://api.openverse.org/v1/audio/?q=boing&license=cc0,pdm,by`), or synthesize them
+yourself (Web Audio in the game, or a small script in `work/<id>/`). Keep the levels even,
+and write where each one came from into `work/<id>/CREDITS.txt`.
+
+### Other pictures
 
 The game may need pictures that are not in the drawing, for example a cat for the word
 "cat". In this order:

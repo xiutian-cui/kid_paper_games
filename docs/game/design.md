@@ -26,10 +26,18 @@ the parent's idea. There is no template; these are the requirements.
   hands, a word the child wrote). The play grows out of that, and the child's own
   characters are what the child moves, feeds, sorts, counts or spells with. Test: if
   another child's drawing would give the same game with the characters swapped, plan again.
-- **Everything new looks like the same child drew it.** Missing pieces of a set, new
-  characters, objects for the words: same pens, same line, same kind of faces, same paper.
-  No emoji, no polished illustrations. Pictures from a free library are the exception
-  when they are needed for meaning; make them fit the paper (`workflow.md`, step 6).
+- **Everything new looks like the same child drew it.** Generate it from the drawing:
+  new poses of the characters, missing pieces of a set, scenery, objects for the words, the
+  symbols of the play. Same pencil, same line, same kind of faces; scenery and objects
+  coloured with loose crayon. No emoji, no polished illustrations. Pictures from a free
+  library are the exception when they are needed for meaning; make them fit the paper
+  (`workflow.md`, step 6).
+- **It moves and it sounds.** Characters are animated with drawn frames, not only moved and
+  turned: they blink while they wait, crouch and jump, cheer when right, shake their head
+  when wrong. The scenery may move a little (clouds drift, grass sways). Sounds are
+  recommended (`workflow.md`, steps 5 and 6).
+- **Targets for small fingers.** Make every place the child taps big, and let the area
+  around it count too (the whole column above a stepping stone, not only the stone).
 - **A wrong answer is never punished.** The character looks puzzled or shakes, and the
   child tries again; after two misses on the same question, show a hint (count the dots
   out loud in a bubble, highlight the right card). Record it as wrong the first time.
@@ -65,7 +73,7 @@ them, or do what the parent asked instead.
 | Pattern | continue the row or fill the gap so the parade, the necklace or the fence comes out right | patterns, sequences, early reasoning |
 
 Characters feel alive when they react: a face when picked up, happy when right, puzzled
-when wrong, a small movement while they wait. Nice to have, not required.
+when wrong, a small movement while they wait. This is required, see above.
 
 If the parent described their own idea ("she mixes up b and d", "times tables for 3"),
 build that, under the same requirements.
