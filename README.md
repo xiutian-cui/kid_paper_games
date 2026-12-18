@@ -26,6 +26,8 @@
 
 ## 能做什么
 
+先看看成品：[作品示例](demos/README.md)（一个画变游戏、两本圣诞涂色本）。
+
 | skill | 内容 |
 |---|---|
 | `skills/coloring-free` | 自由涂色：只有线稿，每页有标题和写名字的横线 |
@@ -92,6 +94,8 @@ dinosaur coloring book"; no new download needed. It remembers your language and 
 Your computer needs Python 3. If it is missing, Codex will tell you where to get it.
 
 ## What it makes
+
+See finished examples first: [Demos](demos/README.md) (a drawing game and two Christmas coloring books).
 
 | skill | output |
 |---|---|
