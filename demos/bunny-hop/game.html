@@ -217,10 +217,20 @@ function newQuestion() {
 function showEquation(keys) {
   eqGroup.removeAll(true);
   // all glyphs come from one sheet: one scale keeps their sizes as the child wrote them
-  const imgs = keys.map(k => scene.add.image(0, 0, "glyphs/" + k + ".png").setScale(GLYPH_SCALE));
-  const gap = 26, total = imgs.reduce((t, im) => t + im.displayWidth, 0) + gap * (imgs.length - 1);
-  let x = -total / 2;
-  imgs.forEach(im => { im.x = x + im.displayWidth / 2; x += im.displayWidth + gap; eqGroup.add(im); });
+  // the sheet only has digits 0-9, so "10" is a 1 and a 0 side by side
+  const gap = 26, digitGap = 8;
+  let x = 0;
+  const imgs = [];
+  keys.forEach((k, i) => {
+    const parts = /^\d+$/.test(k) ? k.split("") : [k];
+    parts.forEach((p, j) => {
+      const im = scene.add.image(0, 0, "glyphs/" + p + ".png").setScale(GLYPH_SCALE);
+      if (i || j) x += j ? digitGap : gap;
+      im.x = x + im.displayWidth / 2; x += im.displayWidth;
+      imgs.push(im);
+    });
+  });
+  imgs.forEach(im => { im.x -= x / 2; eqGroup.add(im); });
   eqGroup.setAlpha(0).setScale(0.8);
   tween({ targets: eqGroup, alpha: 1, scale: 1, duration: 300, ease: "Back.out" });
 }
